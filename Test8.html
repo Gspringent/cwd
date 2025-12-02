@@ -1,0 +1,86 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<!-- tests new AJAX relationship domain match routine. -->
+
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+
+
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<meta http-equiv="Cache-control" content="no-cache">
+<title>Relationship Test</title>
+
+<script type="text/javascript" src="adiInclude.js"></script>
+<script type="text/javascript">
+function CheckEmail()
+{
+	txt = verifyEmail(document.getElementById('email').value);
+	document.getElementById('email').value;
+}
+
+function CheckPhone()
+{
+	txt = verifyPhone(document.getElementById('phone').value);
+	document.getElementById('phone').value = txt;
+}
+
+function TryIt()
+{
+	var params = "?eml=" + document.getElementById('email').value
+		+ "&phn=" + document.getElementById('phone').value;
+//	alert(params);
+		
+	var xmlhttp;
+	xmlhttp = new XMLHttpRequest();
+	xmlhttp.open("GET","ajax_relationship_from_domain.php" + params, false);
+	xmlhttp.send();
+	
+	if (xmlhttp.responseText.length == 0) {
+		alert ("No return.");
+	} else {
+	    txt = trim(xmlhttp.responseText);
+	    alert(txt);
+	}
+    if (txt.substring(0,4) == "JSON") {
+    	// there was an error
+    	alert(txt);
+    } else {
+		// good return	
+		var a = txt.split("|");
+		var msg = '';
+		msg = msg + "Relationship: " + a[0] + "\n";
+		msg = msg + "Blocked CC: " + a[1] + "\n";
+		msg = msg + "Blocked Esc: " + a[2];
+		alert(msg);
+	}
+}
+
+</script>
+
+</head>
+<body>
+<div class="container">
+<form name="Test8" action="Test8.html" method="post">
+<br>
+<span style="color:blue; font-size:140%; font-weight:bold">
+	Test Getting Relationship From Domain
+</span>
+<br><br>
+Email Address:&emsp;<input type="text" name="email" id="email" size="60" onchange="CheckEmail()" />
+<br><br>
+Phone Number:&ensp;&ensp;<input type="text" name="phone" id="phone" onchange="CheckPhone()" />
+<br><br>
+<input type="button" value="Try It" onclick="TryIt()" />
+
+</form>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,285 @@
+/*
+@font-face {
+	font-family: "Lithos";
+	src: url('http://website.com/wp-content/themes/derek-volkart/includes/lithos.eot') ;
+}
+@font-face {
+	font-family: "Lithos";
+	src: url('http://website.com/wp-content/themes/derek-volkart/includes/lithos.ttf')  format("truetype");
+}
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+@font-face {
+font-family: 'LatoBI';
+src: url('fonts/lato/lato-bolditalic-webfont.svg') format('svg');
+}
+}
+a { color: #DA0205; text-decoration: none; outline: none; }
+a:hover { color:#DA0205; }
+
+code {  
+	background: #f5f5f5;
+    border: 1px solid #cccccc;
+	color: #555555;
+    padding: 10px;
+	text-align: left;
+}
+
+
+h1, h1 a {
+	color: #6F7F7F;
+    font-family: "nimbus-sans",sans-serif;
+	font-size:36px;
+    margin: 0 0 25px 0;
+	padding: 0 0 0 0;
+	text-decoration: none;
+	font-weight:bold;
+}
+
+h2, h2 a {
+		color: #670000;
+    font-weight: bold;
+	margin: 0px 0 5px 0;
+	padding: 25px 0 0;
+	font-size:28px;
+}
+
+h3, h3 a {
+	color: #670000;
+    font-weight: bold;
+	margin: 0px 0 25px 0;
+	padding: 0;
+	font-size:28px;
+}
+
+h4 {    
+	color: #6F7F7F;
+	font-family: "nimbus-sans",sans-serif;
+	font-size:37px;
+    font-weight: 600;
+	margin: 0 0 30px;
+	padding: 0;
+}
+
+h5 {    
+	color: #326ea1;
+	font-family: "nimbus-sans",sans-serif;
+	font-size:14px;
+    font-weight: normal;
+	margin: 0;
+	padding: 0;
+}
+
+h6 {    
+	color: #326ea1;
+	font-family: "nimbus-sans",sans-serif;
+	font-size:12px;
+    font-weight: normal;
+	margin: 0;
+	padding: 0;
+}
+
+img { border: none; }
+
+ol, form { margin: 0; padding: 0; }
+
+p { text-align: left; margin: 0 0 30px; color:#474747; font-size:22px; line-height:32px; font-weight:300; }
+
+small { font-size: 10px; }
+
+ul {
+         list-style-type: disc; 
+         margin: -7px 0 0 25px; 
+         padding:  0 0 0 28px; 
+}
+
+ul li {
+          color:#474747; font-size:21px; line-height:27px;  font-weight:300;
+         margin: 0 0 15px;
+}
+ol {
+         margin: 0 0 0 25px; 
+         padding:  0 0 0 0; 
+}
+
+ol li {
+         line-height: 1.5em; 
+         margin: 0; 
+         padding: 5px; 
+}
+#footer {
+   background: #273840;
+   color: #C8DEEA;
+   margin: 0px 0 0;
+   padding: 40px 0 20px;
+   text-align: center;
+   overflow:hidden;
+   font-size:18px; line-height:22px;
+   font-weight:300;
+}
+
+#footer a { color: #C8DEEA; text-decoration: none; }
+#footer a:hover { text-decoration:underline; }
+
+.footer-left { float:left; display:inline-block; width:11%; margin-right:3%; text-align:left; }
+.footer-mid { float:left; display:inline-block; width:56%; }
+.footer-mid {
+  display: grid;
+  grid-gap: 20px;
+}
+@media screen and (min-width: 600px) {
+  .footer-mid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.footer-right { float:right; display:inline-block; width:28%; text-align:left; }
+
+.footer-social { margin: 0 0 15px; }
+.footer-social a { background: url(images/footer-social.png); width:37px; height:35px; display:inline-block; margin-right:15px; }
+#footer .footer-social a:hover { text-decoration:none; }
+.footer-social a.footer-twitter { background-position: 0 0; }
+.footer-social a.footer-linkedin { background-position: -56px 0; }
+.footer-social a.footer-facebook { background-position: -115px 0; margin-right:0; }
+
+ul.footer-menu { list-style-type:none; margin:0; padding:0; }
+ul.footer-menu li { display:block; margin:0 0 7px; padding:0; }
+
+/* =Responsive Structure
+----------------------------------------------- */
+/* Smaller than standard 1060 (devices and browsers) */
+@media screen and (max-width: 1060px) {
+  
+  .wrapper { width:96%; margin: 0 auto; }
+  .page-header-copy p, .page-header-copy li { font-size:26px; line-height:32px; }
+  #carousel div.single-client { left:0; }
+  .client-nav-wrap { left:0; width:416px; }
+  .single-team-item, #page-wrapper.page-wrapper-padding .team-bio, #page-wrapper.page-wrapper-padding .team-bio p {
+    font-size: 16px;  line-height: 21px; }
+	
+	#page-header { height:auto!important; position:relative;  }
+	#page-header img { position:relative; width:100%; height:auto!important;  left:0; top:0; margin:0 0 -7px; }
+	.page-header-table { position: absolute; top:0; left:0; width:100%; height:100%; }
+	.page-header-copy { text-align:center!important; display:block; }
+	.page-header-copy p { text-align:center!important; }
+	
+	#home-hero { height:auto; }
+	#home-hero img {
+    position: relative;
+    width: 100%;
+    max-width: 2000px;
+    height: auto;
+    left: 0;
+    top: 0;
+     margin:0 0 -10px 0; }
+	.hero-table { position: absolute; top:15px; left:0; width:100%!important; }
+	.home-hero-copy h1 { font-size:40px; line-height:50px; margin-bottom:10px;  }
+	.home-hero-copy p, .home-hero-copy li { font-size:20px; line-height:28px; margin-bottom:10px;  }
+	
+}
+
+@media screen and (max-width: 960px) {
+	/*  ipad */
+	.header-left { float:none; display:block; width:100%; text-align:center; }
+	.header-right { float:none; display:block; width:100%; text-align:center; }
+	.sf-menu { text-align:center; }
+	.login-link { margin:10px 0; font-size:15px; line-height:18px; }
+	#menu { margin: 0 0 10px; }
+	
+	.wrapper { width:90%; }
+	
+	.home-hero-copy h1 { font-size:35px; line-height:35px;  margin-bottom:5px; }
+	.home-hero-copy p, .home-hero-copy li { font-size:19px; line-height:26px; padding: 0 25px;}
+	.home-hero-copy p br { display:none; }
+	.home-hero-copy a.btn { font-size:19px; line-height:19px; }
+	
+	#home-columns h3 { font-size:20px; line-height:26px; }
+	#home-columns p { font-size:17px; line-height:21px; min-height:85px; }
+	.client-info p { font-size: 18px; line-height: 22px; }
+	
+	.home-blog, .home-team { float:none; display:block; width:100%; }
+	.customNavigation a { left: -38px; }
+	.customNavigation a.next { right:-38px; }
+
+Here's the updated CSS code snippet with styles applied to make all hyperlinks maroon:
+css
+/* General body styles /
+body {
+background-color: white; / White background /
+color: maroon; / Maroon text color /
+font-family: Arial, sans-serif; / Clean font for readability */
+margin: 0;
+padding: 0;
+}
+
+/* Navigation bar styles /
+.navbar {
+background-color: white; / White background for navbar /
+padding: 10px; / Space inside the navbar /
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); / Subtle shadow for depth */
+}
+
+/* Hyperlink styles /
+a {
+color: maroon; / Maroon color for hyperlinks /
+text-decoration: none; / Remove underline from links */
+}
+
+a:hover {
+text-decoration: underline; /* Underline on hover for emphasis */
+}
+
+/* Table styles /
+table {
+width: 100%; / Full width for responsiveness /
+border-collapse: collapse; / Ensure borders are collapsed /
+margin: 20px 0; / Space around the table */
+}
+
+/* Header styles /
+th {
+background-color: maroon; / Maroon background for headers /
+color: white; / White text for contrast /
+padding: 12px; / Space inside header cells /
+text-align: left; / Align text to the left */
+}
+
+/* Row styles /
+tr:nth-child(even) {
+background-color: lightgrey; / Light grey for even rows */
+}
+
+tr:nth-child(odd) {
+background-color: lightpink; /* Light maroon for odd rows */
+}
+
+/* Cell styles /
+td {
+padding: 12px; / Space inside regular cells /
+border: 1px solid #ccc; / Light border for table cells */
+}
+
+/* Button styles /
+.button {
+background-color: maroon; / Maroon background for buttons /
+color: white; / White text for buttons /
+padding: 10px 20px; / Space inside buttons /
+border: none; / No border for buttons /
+border-radius: 5px; / Rounded corners /
+cursor: pointer; / Pointer cursor on hover /
+transition: background-color 0.3s; / Smooth transition for hover effect */
+}
+
+.button:hover {
+background-color: darkred; /* Darker maroon on hover */
+}
+
+/* Responsive design /
+@media (max-width: 768px) {
+body {
+font-size: 14px; / Font size for smaller devices */
+}
+
+th, td {
+padding: 8px; /* Reduced padding for smaller screens */
+}
+}
+In this version, all hyperlinks (`<a>

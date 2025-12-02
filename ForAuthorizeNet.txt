@@ -1,0 +1,28 @@
+// Here is the code used:
+
+    // Assemble the complete transaction request
+    $request = new AnetAPI\CreateTransactionRequest();
+    $request->setMerchantAuthentication($merchantAuthentication);
+    $request->setRefId($refId);
+    $request->setTransactionRequest($transactionRequestType);
+
+    // Create the controller and get the response
+    $controller = new AnetController\CreateTransactionController($request);
+    $response = $controller->executeWithApiResponse(\net\authorize\api\constants\ANetEnvironment::PRODUCTION);
+
+    if ($response != null) {
+		$transResult = $response->getMessages()->getResultCode();
+		
+		// This was added to try to trap the response code:
+		if ($transResult == null) die("No transResult");
+		if ($transResult == "Error") {  // "Error" is always returned.
+			$tresponse = $response->getTransactionResponse();
+			$transCode = $tresponse->getResponseCode();
+			die($transresult . ": " . $transCode);
+		}
+		
+		// When the above call is made to $tresponse->getResponseCode(), 
+		//   I get the fillowing error:
+		// Fatal error: Uncaught Error: Call to a member function getResponseCode() on null in D:\wwwroot\adi\software\adiCheckout.php:214 
+
+...

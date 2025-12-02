@@ -1,0 +1,160 @@
+<!DOCTYPE HTML>
+
+<html lang="en">
+
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+
+
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+	<meta http-equiv="Refresh" content="300;url=adiLogout.php">
+
+	<meta name="ROBOTS" content="NOINDEX,NOFOLLOW">
+
+	<meta http-equiv="Expires" content="0">
+
+	<meta http-equiv="Cache-control" content="no-cache">
+
+
+	<title>Resale Log In</title>
+
+
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+
+	<script type="text/javascript" src="adiInclude.js?random=<?php echo rand();?>"></script>
+
+	<script type="text/javascript">
+
+		// your JavaScript code here
+
+	</script>
+
+
+</head>
+
+<body id="myBody">
+
+<div class="container">
+
+	<div class="row">
+
+		<div class="col-md-6 offset-md-3">
+
+			<h2 class="text-center">Resale Log In</h2>
+
+			<form name="adiLogin" action="adiLogin.php" method="post">
+
+				<input type="hidden" name="action" id="action" value="<?php echo $action;?>" />
+
+				<input type="hidden" name="via" id="via" value="<?php echo $via;?>" />
+
+				<input type="hidden" name="ord_id" id="ord_id" value="<?php echo $ord_id;?>" />
+
+
+				<div class="form-group">
+
+					<label for="uname">Email Address:</label>
+
+					<input type="text" class="form-control" size="40" name="uname" id="uname" autocomplete="none" value="<?php echo $uname;?>" onchange="ChangedInput()" />
+
+				</div>
+
+
+				<div class="form-group">
+
+					<label for="pwd">Password:</label>
+
+					<input type="password" class="form-control" size="20" autocomplete="none" maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>" onchange="ChangedInput()" />
+
+				</div>
+
+
+				<div class="form-group">
+
+					<button type="button" class="btn btn-primary" name="cmdSubmit" id="cmdSubmit" value="Log In" onclick="SubmitIt('login')">Log In</button>
+
+				</div>
+
+
+				<div class="form-group">
+
+          <span style="font-size: smaller">
+
+            <b>Forgotten your password?</b>
+
+            <br>Enter your email address above and click
+
+            <a href="javascript: SendPwd()">here</a>.
+
+          </span>
+
+				</div>
+
+
+				<div class="form-group">
+
+          <span style="font-size: smaller">
+
+            <b>Account Disabled?</b>
+
+            <br>Enter your email above, then click <a id="activateLink" href="mailto: support@resaledocpro.com?subject=Deactivated Account&body=Please re-activate the account for the following email address: ">here</a>.
+
+          </span>
+
+				</div>
+
+
+				<div class="form-group">
+
+          <span style="font-size: smaller">
+
+            <a href="javascript: ShowPrivacy()">Privacy Policy</a>
+
+          </span>
+
+				</div>
+
+
+				<hr>
+
+
+				<div class="form-group">
+
+					<h4>Just need to pay for an order?</h4>
+
+					<p>There's no need to register or log in. Enter the order number below and click the "Pay" button.</p>
+
+					<input type="text" name="ord_number" id="ord_number" style="font-weight:bold" size="12" value="<?php echo $ord_number;?>" onchange="VerifyOrderNum()" />
+
+					<button type="button" class="btn btn-primary" name="PayBtn" id="PayBtn" value="Pay" disabled onclick="SubmitIt('pay')">Pay</button>
+
+				</div>
+
+
+			</form>
+
+		</div>
+
+	</div>
+
+</div>
+
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</div>
+</body>
+
+
+</html>

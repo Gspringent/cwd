@@ -1,0 +1,130 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Expires" content="0"/>
+<meta name="ROBOTS" content="NOINDEX,NOFOLLOW"/>
+<meta http-equiv="Cache-control" content="no-cache"/>
+
+<title>Home Search Help</title>
+
+<!--
+	2021-07-17 - Final text revisions.	
+	2021-07-13 - Slight changes to text and added links to adiHomeAddressExamples.
+-->
+
+<script type="text/javascript">
+
+function Example(ancr)
+{
+	if (ancr == undefined) ancr = "top";
+	var specs = "directories=0, height=750, location=0, menubar=0, resizable=1, " +
+				"scrollbars=1, status=0, titlebar=0, toolbar=0, width=650, left=400";
+	var url = "adiHomeAddressExamples.htm#" + ancr;
+	var exwin = window.open(url,"examples",specs);
+}
+
+</script>
+
+
+<link rel="stylesheet" href="adi.css?random=<?php echo rand();?>" type="text/css">
+
+<style type="text/css">
+	li { margin-bottom:8px }
+</style>
+
+</head>
+
+<body>
+<div class="container">
+<a id="top"></a>
+<table id="upper" style="width:99%">
+	<tr>
+    	<td colspan="2" style="color:rgb(#a00000); font-size:24px"><b>Home Search Help</b></td>
+        <td style="text-align:right"><a href="javascript: window.close()">Close This Box</a></td>
+    </tr>
+</table>    
+
+<p>Although we have hundreds of thousands of homes in our database, our search page makes it easy to find the single home you need.  Sometimes, however, that one home can be elusive.  This is normally caused by the home address being entered into our system in a slightly different way than you are using to search for it.  Click the link below that describes what you're seeing, and we'll provide some hints:</p>
+<table style="width:99%">
+	<tr>
+    	<td style="width:33%; text-align:center"><a href="#nomatches">No Matches</a></td>
+        <td style="width:33%; text-align:center"><a href="#toomany">Too Many Matches</a></td>
+        <td style="width:33%; text-align:center"><a href="#notthere">Matches, But Not Right One</a></td>
+    </tr>
+    <tr>
+      <td colspan="3" style="text-align:center;height:30px;vertical-align:bottom">
+            <a href="#specials">Searching for Vacant Lots, Storage Units, Boat Slips, etc.</a>
+        </td>
+    </tr>
+</table>
+<br>
+<a id="nomatches" style="color:rgb(#a00000); font-size:larger"><b>No Matches</b></a>
+<br>
+If no matches are returned, it is usually because some piece of information entered for the search is not the same as what our clients stored in our system.  &quot;No matches&quot; is usually caused by one of the following:
+<ul>
+<li><b>Wrong state.</b>  We default the state to the one you entered for your address when you registered.  If the home is in a different state, this is very easy to overlook.</li>
+<li><b>House numbers with letters.</b>  If the house number you are using contains letters ("1234-A"), try dropping any spaces, dashes and letters.</li>
+<li><b>Using the street type.</b>  The street &quot;type&quot; (Avenue, Road, etc.) may be either abbreviated or spelled out in our system. If you enter &quot;Road&quot; and it's in our system as &quot;Rd&quot;, it will not be matched. If you included it, try removing that part of the Street Keywords.&ensp;<a href="javascript:Example('types')">Example</a></li>
+<li><b>A space in the wrong place.</b>  Multiple-word street names are particularly vunerable to this.  Example:  "Goodharvest Rd" versus "Good Harvest Rd".  Try splitting or combining the words, or leaving out one of the words.</li>
+<li><b>Directionals.</b>  Directionals ("N", "S", "E", "W", "NW", "SW", "NE, "SE") can appear either before the street name or after, or even both.  Sometimes they are entered with a period, sometimes not.  Try removing the directional from your search.&ensp;<a href="javascript:Example('directionals')">Example</a></li>
+<li><b>Numbered Streets.</b>  The usual way to enter a numeric street name is just the number, without the "st", "nd", "rd", or "th".  Sometimes, however, they are stored as "First", "Second", etc.  If you've used one method without success, try the other.&ensp;<a href="javascript:Example('numbers')">Example</a></li>
+<li><b>Unit number when not needed.</b>  Normally, only condominiums or cooperatives will have a unit number in our system. It may be that the unit number you entered is not formatted correctly, that the unit number is not part of the &quot;official&quot; address, or that the unit number is included with the house number. If you entered a unit number, try removing it.</li>
+<li><b>Words in unit number.</b>  The unit numbers in our system don't usually include the words "Apt.", "Unit", "#", etc. before the number.  If you included this, remove it.&ensp;<a href="javascript:Example('units')">Example</a></li>
+<li><b>Not managed.</b>  Alas, it could be that the home you are looking for is not managed by one of our clients. To double-check, try using just the numeric part of the house number and the state, or just the &quot;primary&quot; word of the street name and the state. If you still get no matches, that is probably the case.</li>
+</ul>
+
+<p style="text-align:right; font-size:smaller"><a href="#top">Top</a></p>
+
+<a id="toomany" style="color:rgb(#a00000)"><span style="font-size:larger"><b>Too Many Matches</b></span></a><br>
+Too many matches means that more than 20 homes/units matched what you entered and you must be more specific with your search by adding to the information already provided.  Try the following, one at a time:
+<ul>
+<li><b>Add more info.</b>  If you left out a field, say entered a house number but not a street name, put something valid into a blank field and try again.</li>
+<li><b>Include the unit number.</b>  For condos, in particular condo towers, a unit number is just about mandatory to narrow down the list.  If you did not include it, try adding one.</li>
+<li><b>Multiple-word street names.</b>  If the street name has multiple words ("Good Harvest") and you entered only one word ("Harvest"), try adding the other word.</li>
+<li><b>Complete the house number.</b>  If you only entered part of the digits in the house number ("123" when looking for "1234"), try the entire number.  If it is a condominium, townhome or cooperative, the unit <i><b>may</b></i> be part of the house number ("123-A"), so try adding it.</li>
+<li><b>Street types and directionals.</b>  In rare cases, there will be enough homes on both "Main Ave" and "Main St", or on "SW 123rd" and "NW 123rd" to push the total over 20.  First, try adding just the first letter of the street type, e.g. "Main A".  Directionals (see above) are a little more complicated.  You may have to try "SW 1st" and "S.W. 1st", "1st St SW" and "1st St S.W.", and even "1st Street SW" and "1st Street S.W." to reduce the matches.</li>
+</ul>
+
+<p style="text-align:right; font-size:smaller"><a href="#top">Top</a></p>
+
+<a id="notthere" style="color:rgb(#a00000)"><span style="font-size:larger"><b>It Found Matches, But Not the Home I Was Looking For</b></span></a><br>
+If the list of homes appears, but the one you are looking for is not there, it's usually due to one of three reasons:
+<ul>
+<li><b>Wrong information entered.</b>  Double-check your entries.  Be sure that all of the fields for which you made an entry have the correct value.  (Picking the wrong state is a common error.)  For numbered streets, try using "First" instead of "1st", or vice-versa.</li>
+<li><b>Not managed by one of our clients.</b>  It may be that the home is not managed by one of our clients, so it is not in our system.  If you are sure that this is not the case, contact us using the email link on the search page.</li>
+<li><b>Too new.</b>  If one of our clients just took over management of the association, the home may not yet be in our system.  Again, if you think one of our clients does manage the association, contact us.</li>
+</ul>
+<a id="spcl"></a>
+<br>
+<span class="adiblue" style="font-size:larger"><b>Searching for Vacant Lots, Storage Units, Boat Slips, etc.</b></span><br><br>
+<b><i>Parking spaces and storage lockers are only listed in ResaleDocPro if they can be purchased separately from a home/unit.</i></b> If they are automatically conveyed as part of a unit purchase, they are not listed.<br><br>
+
+If a lot or other special unit does not have a normal street address, the search parameters must be entered differently.  Here are some tips:
+<ul>
+<li><b>Vacant/Undeveloped Lots.</b>&nbsp;&nbsp;Vacant lots are normally entered in our system as "Lot " plus the lot number in the "House Number" field and <u>either</u> the street name (if assigned) <u>or</u> the association name in the Street Keywords field, for example, "Lot 20 Main St" or "Lot 20 Whispering Lakes HOA".  If you have a street name, try that one first.  Enter "Lot " and the lot number in the "House Number" field and a single "keyword" ("Main" or "Whispering" in the examples above) in the Street Keywords field. Leave the Unit Number field blank and be sure to select the correct state.  If that fails to find the lot you are seeking, clear the "House Number" field and put just the lot number (without the word "Lot") in the Street Keywords field.</li>
+
+<li><b>Garage/Parking Spaces.</b>&nbsp;&nbsp;Select the State then, in the Street Keywords field, enter the type of parking - "Garage", "Parking", or "Space" - followed by a blank space and the number.  If you know it's a garage space, try "Garage" first. Examples: "Parking 23", "Space 15", "Garage 4". If one doesn't find it, try one of the others.</li>
+
+<li><b>Storage Lockers, Boat Slips, &amp; Aircraft Hangers.</b>&nbsp;&nbsp;In the Street Keywords field, enter the type of property followed by a space and the number into the Street Keywords field.  For the property type, "Storage", "Locker", "Lockup" or "Cage" are used for storage lockers. "Slip" and "Dock" are used for boat or Jet Ski slips, and "Hanger" is used for aircraft hangers. Examples: "Slip 32", "Locker 10", "Hanger 4". Select the state and leave all other search fields blank. <b><i>Occasionally</i></b>, management will enter this info as a "Unit Number" so, as a last resort, use that field for your search instead of the Street Keywords field.</li>
+
+<li><span style="color:red"><b>Verify the association name before selecting a unit from the list.</b></span>&nbsp;&nbsp;Unlike streets, these "special" items have common names across multiple associations.  There may be dozens of "Space 10" entries, each for a different association in the same state.  Double-check the association name in the list before selecting a specific one because management may not provide a refund for incorrect orders.</li>
+
+<li><b>Still can't find it?</b>&nbsp;&nbsp;If your search is not successful - can't find it, too many returns, not in the list - we can help.  Email us using the link on the Search Page and we'll provide you with the correct text to enter for the specific lot or special item you need.</li>
+</ul>
+<p style="text-align:right; font-size:smaller"><a href="#top">Top</a></p>
+
+<p style="text-align:center"><input type="button" value="Close" onclick="javascript: window.close()" /></p>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</div>
+</body>
+
+</html>

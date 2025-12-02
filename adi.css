@@ -1,0 +1,70 @@
+﻿﻿.adiblue	{ color:#a00000 }
+.adibold	{ color:rgb(#a00000); font-weight:bold }
+
+.bigblue 	{ font-size:140%; font-weight:bold; color:rgb(#a00000) }
+.bigblack 	{ font-size:130%; font-weight:bold; color:black }
+
+.largerblue { font-size:130%; font-weight:bold; color:rgb(#a00000) }
+
+.medblue 	{ font-size:125%; font-weight:bold; color:rgb(#a00000) }
+.medblack 	{ font-size:125%; font-weight:bold; color:black }
+
+.mednote { color:rgb(#a00000); font-size:85%; font-weight:bold; font-style:italic }
+.smallnote { color:rgb(#a00000); font-size:80%; font-weight:bold; font-style:italic }
+
+.warning	{ font-size:110%; font-weight:bold; color:red }
+.warningmed	{ font-size:120%; font-weight:bold; color:red }
+.warningbig	{ font-size:125%; font-weight:bold; color:red }
+
+a.pop 		{ color:rgb(#a00000); text-decoration:none }
+a.pop:hover { color:rgb(#a00000); font-weight:bold; font-size:105%; text-decoration:underline }
+
+
+@media print
+{
+.noprint {display:none;}
+.printit {display:table-row}
+}
+
+td.grouphead { color:rgb(#a00000); font-weight:bold }
+td.noright 	{ padding-right:0px }
+
+table.main {
+	width:99%;
+	border: 1px solid rgb(#a00000);
+	border-collapse:collapse;
+}
+
+table.main th 
+{
+	background-color:rgb(#a00000);
+	border: 1px solid rgb(#a00000);
+	color:#FFF; 
+	font-weight:bold;
+	font-size:12px;
+	padding-left:4px;
+	padding-right:4px;
+	padding-top:2px;
+	padding-bottom:4px;
+	text-align:left;
+}
+
+table.main td
+{ 
+	font-family:Verdana, Geneva, sans-serif;
+	font-size:12px;
+	height:18px;
+	border-bottom:1px solid rgb(#a00000);
+	border-top:0px;
+	border-left:0px;
+	border-right:0px;
+	padding-left:4px;
+	padding-right:4px;
+	padding-top:2px;
+	padding-bottom:2px;
+}
+
+table.main td.link {
+	font-size:70%;
+	text-align:center;
+}

@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Expires" content="0">
+<meta name="ROBOTS" content="NOINDEX,NOFOLLOW" />
+<meta http-equiv="Cache-control" content="no-cache">
+
+<title>Revenue Info</title>
+<link rel="stylesheet" href="adi.css?random=<?php echo rand();?>" type="text/css">
+
+</head>
+
+<body>
+<div class="container">
+<form name="Revenue Info" id="adiRevenueDialog" action="adiRevenueDialog.html" method="post">
+
+<!-- 
+	2024-08-11 - Removed references to ADI.
+	2021-05-12 - Updated call to adi.css so it is updated every load.
+	2020-04-29 - Created by Bruce.
+	2020-05-01 - Final text changes. 
+-->
+
+<div style="margin-left:10px;margin-right:10px">
+	<p class="adiblue" style="text-align:center;font-size:140%;margin-top:5px;margin-bottom:5px">
+		<b>Your Revenue</b>
+	</p>
+	<ul>
+		<li><b>Completed This Period</b> - This is the number of orders that have delivered and paid since your last statement. Note that it <i>includes</i> "Payment at Closing" orders that were delivered in a previous billing cycle but paid in the current cycle.</li>
+		<li style="padding-top:5px"><b>Estimated Balance Now</b> - This shows the current amount due to you from ResaleDocPro (+) or due from you to ResaleDocPro (-) at this moment. It is based upon your last Statement balance and includes any orders that have been delivered since your last Statement date and any transactions to your account, such as what we have paid you or you us, since that time. It does not, however, include any miscellaneous charges or credits that may be applied when our Statements are created.</li>
+		<li style="padding-top:5px"><b>YTD Revenue</b> - This figure represents your share of the income generated for your company in the current calendar year by using ResaleDocPro, up until the end of the previous month.</li>
+		<li style="padding-top:5px"><b>Total Revenue</b> - This is your share of the income generated for your company since you began using ResaleDocPro, up until the end of the previous calendar month.</li>
+		<li style="padding-top:5px"><b>Payment At Closing Orders</b> - The two numbers shown here are the orders you have delivered where you allowed the fees for the Report to paid at closing, but they have not yet been paid. The dollar amount shows the potential revenue for your company should you receive those payments. <b><i>Please be sure that the payments are entered into ResaleDocPro when they arrive.</i></b></li>
+	</ul>
+	
+	<p>
+Note that the revenue shown does <b><i>not</i></b> include any monies you have collected from property transfers as "admin transfer fees" or "admin change fees". While we show the amount to be paid on your Reports, those monies come directly to you from the closings and do not pass through ResaleDocPro.
+	</p>
+</div>
+</form>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</div>
+</body>
+
+
+</html>

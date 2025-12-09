@@ -105,7 +105,7 @@ if ($action == 'pay') {
 				$ord_id = -1;
 				$action = 'noord';
 			} elseif ($ord_status == "Cancelled" || $ord_status_next == "Cancelled") {
-				$msg = "Order " . $ord_number . " was cancelled on " 
+				$msg = "Order " . $ord_number . " was cancelled on "
 					. date('m d, Y', strtotime($ord_cancelled_time))
 					. ". If you have questions, please contact Tech Support at (877) 278-5188.";
 				$ord_number = '';
@@ -159,7 +159,7 @@ if (strlen($uname) > 0) {
 		$publicUser = false;
 		$publicText = "user name";
 	}
-	
+
 }
 
 if (strlen($pwd) > 0) {
@@ -176,7 +176,7 @@ if ($err > '' || $action == "pay" || $action == "abort") {
 		 . "FROM users INNER JOIN lu_user_type ON users.user_type = lu_user_type.lu_value WHERE ";
 	if ($publicUser) $sql .= 'LOWER(user_email) = "' . $qryname . '"';
 	else $sql .= 'LOWER(user_name) = "' . $qryname . '"';
-	
+
 	$qry = mysqli_query($conn, $sql);
 	if (!$qry) {
 		trigger_error("Query for user info failed:\r\n  Err: " . mysqli_error($conn)
@@ -185,7 +185,7 @@ if ($err > '' || $action == "pay" || $action == "abort") {
 			. "try again later.<br>"
 			. "If the problem persists, contact Tech Support.";
 		$action = '';
-		
+
 	} elseif (mysqli_num_rows($qry) == 0) {
 		mysqli_free_result($qry);
 		$uname = '';
@@ -203,7 +203,7 @@ if ($err > '' || $action == "pay" || $action == "abort") {
 		}
 		$action = '';
 		$attempts++;
-			
+
 	} elseif (mysqli_num_rows($qry) > 1) {
 		// This should never happen, but just in case.
 		mysqli_free_result($qry);
@@ -214,33 +214,33 @@ if ($err > '' || $action == "pay" || $action == "abort") {
 		$err = "We are unable to verify your " . $publicText . " at this time.  Please "
 			. "try again later.<br>"
 			. "If the problem persists, contact Tech Support.";
-		
+
 	} else {
 		// good query - only 1 record returned
 		$row = mysqli_fetch_assoc($qry);
 		ReadPrep($row);
 		extract($row);
 		mysqli_free_result($qry);
-		
+
 		if ($user_status == 'D') {
 			$msg = "Your user account is currently disabled.\\n\\nIf you would like to re-activate"
 				. "your account, click the 'Account Disabled?' link, below.";
 			$action = '';
-		
+
 		} elseif (!$publicUser && $via > -1 && $via != $user_cam) {
 			trigger_error("Via does not match user_cam:\r\n  User: " . $user_name . "\r\n Via: "
 				. $via . "\r\n  CAM: " . $user_cam . "\r\n");
 			$err = "There is a discrespency in your client settings. Please contact Tech Support.";
 			$action = '';
-			 	
+
 		} elseif ($publicUser && $action == "login" && strlen($user_name) > 0) {
 			$action = "warn";
-				
+
 		} elseif ($action == "login" || $action == "override") {
-			// good UID, good PWD				
+			// good UID, good PWD
 			$action = "login";
 		}
-		
+
 		if ($action == "pwd") {
 			$mailed = SendEmail("Pwd", $user_id);
 			if ($mailed == "Success!") {
@@ -253,9 +253,9 @@ if ($err > '' || $action == "pay" || $action == "abort") {
 			}
 			$action = '';
 			$pwd = '';
-			
+
 		} elseif ($action == "login") {
-		
+
 			if ($pwd != $user_pwd) {
 				$msg = "That is not the correct password for this account. Please try "
 					. "again or request the password using the link provided.";
@@ -373,7 +373,7 @@ if ($err == '' && $msg == '' && $action == 'login') {
 	$_SESSION['sn_user_full_name'] 	= trim($user_sal . ' ' . $txt);
 	if (strlen($user_nickname) == 0) $_SESSION['sn_user_nickname'] = $txt;
 	else $_SESSION['sn_user_nickname'] = $user_nickname;
-	
+
 	$_SESSION['sn_user_company']	= $user_company;
 	$_SESSION['sn_user_address']	= $user_address;
 	$_SESSION['sn_user_city']		= $user_city;
@@ -412,13 +412,13 @@ if ($err == '' && $msg == '' && $action == 'login') {
 			$err = "Could not retrieve client settings.<br>"
 				. "If the problem persists, please contact Tech Support.";
 			$action = '';
-			
+
 		} elseif (mysqli_num_rows($qry) == 0) {
 			mysqli_free_result($qry);
 			$err = "Could not validate client settings.<br>"
 				. "If the problem persists, please contact Tech Support.";
 			$action = '';
-			
+
 		} else {
 			$row = mysqli_fetch_assoc($qry);
 			extract($row);
@@ -427,10 +427,10 @@ if ($err == '' && $msg == '' && $action == 'login') {
 				$err = "Your company's account with ResaleDocPro is not active. Please contact "
 					. "your supervisor.";
 				trigger_error("Attempted login by disabled client:\r\n  CAM: "
-					. $user_cam . " (" . $cam_code . "), User: " . $user_name . ", " 
+					. $user_cam . " (" . $cam_code . "), User: " . $user_name . ", "
 					. $user_email . "\r\n");
 				$action = '';
-				
+
 			} else {
 				if ($cam_inspections_enable == "N") $_SESSION['sn_can_inspect'] = "N";
 				elseif ($user_insp == 'N') $_SESSION['sn_can_inspect'] = 'N';
@@ -445,7 +445,7 @@ if ($err == '' && $msg == '' && $action == 'login') {
 				$_SESSION['sn_via']					= $cam_id;
 
 				// Restrict managers from editing.
-				if ($_SESSION['sn_user_type'] == "Manager" 
+				if ($_SESSION['sn_user_type'] == "Manager"
 				 || $_SESSION['sn_user_type'] == "Assistant") {
 					if ($cam_managers_edit == "N") $_SESSION['sn_can_edit'] = "N";
 				}
@@ -473,9 +473,9 @@ if ($err == '' && $msg == '' && $action == 'login') {
 			$_SESSION['sn_user'] 	 = $user_id;
 		}
 	} // end of user_cam > 0 / Insurance Agent / Public User.
-	
+
 	session_write_close();
-	
+
 	// Special for CoreLogic. Results in terms being shown every login.
 	$tst = strtolower($user_first . $user_last . $user_company
 		. $user_address . $user_email);
@@ -531,7 +531,7 @@ mysqli_close($conn);
 
 <script type="text/javascript" src="adiInclude.js?random=<?php echo rand();?>"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand">
-<link href=???https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css??? rel=???stylesheet??? integrity=???sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU??? crossorigin=???anonymous???>
+<!-- Removed legacy link with question marks -->
 <script type="text/javascript">
 
 var actn = "<?php echo $action;?>";
@@ -540,18 +540,18 @@ var msg = "<?php echo $msg;?>";
 
 if (msg > '') alert(msg);
 msg = '';
-	
+
 if (actn == "abort") window.location.replace("adiLogout.php");
 
 <?php
 	if ($attempts > $maxAttempts) { ?>
-    	alert("Max tries exceeded.  Click OK to Exit.");
-    	var lnk = "adiLogout.php?via=" + via";
+	alert("Max tries exceeded.  Click OK to Exit.");
+	var lnk = "adiLogout.php?via=" + via;
 		window.location.replace(lnk);<?php
-	}	
+	}
 ?>
 
-var redir = "<?php echo $success;?>";	
+var redir = "<?php echo $success;?>";
 // this is user_status
 // A=Active P=Password D=Disabled B=Blocked
 
@@ -649,7 +649,7 @@ function VerifyOrderNum()
 {
 	document.getElementById('ord_id').value = -1;
 	document.getElementById('PayBtn').disabled = true;
-	
+
 	var ctl = document.getElementById('ord_number');
 	var ord = ctl.value;
 	ord = trim(ord);
@@ -657,14 +657,14 @@ function VerifyOrderNum()
 	if (len == 0) {
 		return;
 	}
-	
+
 	// CMG_00123456
 	ord = ord.toUpperCase();
 	ord = ord.replace("-", "_");
 	ord = ord.replace(" ", "_");
-	
+
 	ctl.value = ord;
-	
+
 	if (len == 12 || len == 8 || len == 6) {
 		// it's OK
 	} else {
@@ -692,7 +692,7 @@ function VerifyOrderNum()
 	while (ord.substr(0,1) == "0") {
 		ord = ord.substr(1,16);
 	}
-	if (isNaN(ord)) {	
+	if (isNaN(ord)) {
 		alert("That order number is not valid.\nPlease try again.");
 		ctl.value = '';
 		return;
@@ -700,7 +700,7 @@ function VerifyOrderNum()
 	document.getElementById('ord_id').value = ord;
 	document.getElementById('PayBtn').disabled = false;
 	document.getElementById('PayBtn').focus();
-	
+
 } // end of VerifyOrderNum()
 
 </script>
@@ -725,47 +725,28 @@ function VerifyOrderNum()
 		trigger_error(str_replace("<br>", "  ", $err));
 		$err = '<br>' . $err . '<br><br>We can be reached by phone at (877) 278-5188 or '
 			. 'by email at <a href="mailto:support@resaledocpro.com">support@resaledocpro.com</a>.';
-		
+
 		$err .= '<br><br><span style="font-size:larger">'
 			. '<a href="javascript: window.location.replace(' . "'adiLogout.php?via=" . $via . "'" . ')">Exit</a>';
 		die($err);
 	}
 ?>
 
-<div id="info" class="adiblue">
-	<p style="margin-top:5px; margin-bottom:5px">
+<div id="info" class="adiblue mb-3">
+    <div class="alert alert-info">
+	<p class="mb-1">
 		<b>In order to use our site, your browser must have the following settings:</b>
 	</p>
-	<ul style="margin-top:0px; margin-bottom:5px">
+	<ul class="mb-1">
 		<li>JavaScript enabled,</li>
 		<li>Cookies allowed,</li>
 		<li>Pop-ups allowed.</li>
 	</ul>
-	<p class="adiblue" style="margin-top:5px; margin-bottom:15px">
+	<p class="mb-0">
 		You can test your settings at <a href="https://www.whatismybrowser.com/detect">this site</a>.
 		If changes are needed, it has links to instructions for your browser.
 	</p>
-<!--
-	<p style="color:red; font-size:130%; margin-bottom:0px"><b>
-		NOTE!
-	</p>
-	<p style="color:red; font-size:130%; margin-top:8px; margin-bottom:0px; margin-left:10px"><b>
-		ResaleDocPro is no longer accepting new orders (including Updates) or new users. If you need to place a<br>
-		new order or update a previous order, contact 
-		<?php if (!isset($via) || $via < 1) {
-			echo "the management company for the home involved.";
-		} else {
-			echo $cam_name . " at " . $cam_phone . " for assistance.";
-		} ?></b>
-	</p>
-	<p style="margin-top:8px; margin-bottom:0px; color:red; font-size:130%; margin-left:10px"><b>
-		You can, however, list &amp; view your previous orders and download a completed order until<br>
-		June 30, 2023. After that date, our system will not be available.</b>
-	</p>
-	<p style="margin-top:8px; margin-bottom:20px; color:red; font-size:130%; margin-left:10px"><b>
-		Remember! You must download all orders no later than June 30, 2023.</b>
-	</p>
--->
+    </div>
 </div>
 
 
@@ -775,87 +756,88 @@ function VerifyOrderNum()
 	must enable it to use our website.</p>
 </noscript>
 
-<div id="mypage">
-<table id="login" style="border-style: none; border-spacing: 0px; padding: 0px">
-	<tr>
-		<!-- Left side -->
-		<td style="vertical-align: top">
-			<table id="leftside">
-				<tr><td>
-					<span style="font-size: smaller"><b>Email Address:</b></span>
-				</td></tr>
-                <tr><td style="padding-top:5px">
-                	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
-                </td></tr>
-                <tr><td style="padding-top:15px">
-                	<span style="font-size: smaller"><b>Password:</b></span>
-                </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="none"
-                	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
-                	onchange="ChangedInput()" />
-                </td></tr>
-                <tr><td style="padding-top:15px; text-align: center">
-                    	<input type="button" name="cmdSubmit" id="cmdSubmit" value="Log In"
-                    		onclick="SubmitIt('login')" />
-                </td></tr>			            
-                <tr><td style="padding-top:15px; line-height:95%; height: 40px; text-align: center">
-                	<span style="font-size: smaller">
-                		<b>Forgotten your password?</b>
-                		<br>Enter your email address above and click
-                		<a href="javascript: SendPwd()">here</a>.
-                	</span>
-                </td></tr>
+<div id="mypage" class="row justify-content-center">
+    <!-- Left side -->
+    <div class="col-md-6 col-lg-5 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header adiblue text-center" style="font-size:125%">
+                <b>Member Login</b>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="uname" class="form-label"><b>Email Address:</b></label>
+                    <input type="text" class="form-control" name="uname" id="uname" autocomplete="username"
+                        value="<?php echo $uname;?>" onchange="ChangedInput()" />
+                </div>
+                <div class="mb-3">
+                    <label for="pwd" class="form-label"><b>Password:</b></label>
+                    <input type="password" class="form-control" maxlength="16" name="pwd" id="pwd" autocomplete="current-password"
+                        value="<?php echo $pwd;?>" onchange="ChangedInput()" />
+                </div>
+                <div class="d-grid gap-2 mb-3">
+                    <input type="button" class="btn btn-primary" name="cmdSubmit" id="cmdSubmit" value="Log In"
+                        onclick="SubmitIt('login')" style="background-color: #a00000; border-color: #a00000;" />
+                </div>
 
-				<tr><td style="line-height:95%; height: 40px; text-align: center">
-                	<span style="font-size: smaller"><b>Not a registered user?</b><br>
-                	Click <a href="javascript: SubmitIt('register')">here</a> to sign up!</span>
-                </td></tr>
+                <div class="text-center mb-3">
+                    <small>
+                        <b>Forgotten your password?</b><br>
+                        Enter your email address above and click <a href="javascript: SendPwd()">here</a>.
+                    </small>
+                </div>
 
-                <tr><td style="line-height:95%; height: 40px; text-align: center; font-size: smaller">
-                    	<b>Account Disabled?</b><br>
-                    	Enter your email above, then click <a id="activateLink" href="mailto: support@resaledocpro.com?subject=Deactivated Account&body=Please re-activate the account for the following email address: ">here</a>.
-                </td></tr>
-                <tr><td style="height: 30px; font-size: 120%; font-weight:bold; text-align: center"><span style="font-size: smaller">
-                        <a href="javascript: ShowPrivacy()">Privacy Policy</a></span>
-                </td></tr>
-            </table>
-        </td><!-- End of left side -->
-		
-		<!-- Right side -->	  
-		    
-        <td style="vertical-align:top; padding-left:50px">
-        	<table id="rightside" class="card text-center">
-        		<tr><td class="adiblue" style="font-size:125%">
-        				<div class="card-header"><b>Just need to pay for an order?</b></div>
-        		</td></tr>
-        		<tr><td class="adiblue" style="padding-top:5px">
-        			<div class="card-body">There's no need to register or log in. Enter the order number<br>
-        			in the box below and click the "Pay" button.
-        		</td></tr>
-        		<tr><td style="padding-top:10px">
-        			<input type="text" name="ord_number" id="ord_number" 
-        				style="font-weight:bold" size="12"
-        				value="<?php echo $ord_number;?>" onchange="VerifyOrderNum()" />
-        			&emsp;
-        			<input type="button" name="PayBtn" id="PayBtn" value="Pay" disabled 
-        				onclick="SubmitIt('pay')" />
-					<p></p></div>
-        		</td></tr>
-        	</table>
-        </td><!-- End of right side -->
-	</tr>
-</table>
+                <div class="text-center mb-3">
+                    <small>
+                        <b>Not a registered user?</b><br>
+                        Click <a href="javascript: SubmitIt('register')">here</a> to sign up!
+                    </small>
+                </div>
+
+                <div class="text-center mb-3">
+                    <small>
+                        <b>Account Disabled?</b><br>
+                        Enter your email above, then click <a id="activateLink" href="mailto: support@resaledocpro.com?subject=Deactivated Account&body=Please re-activate the account for the following email address: ">here</a>.
+                    </small>
+                </div>
+
+                <div class="text-center">
+                    <small>
+                        <a href="javascript: ShowPrivacy()">Privacy Policy</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div><!-- End of left side -->
+
+    <!-- Right side -->
+    <div class="col-md-6 col-lg-5 mb-4">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-header adiblue" style="font-size:125%">
+                <b>Just need to pay for an order?</b>
+            </div>
+            <div class="card-body adiblue">
+                <p>There's no need to register or log in. Enter the order number in the box below and click the "Pay" button.</p>
+
+                <div class="input-group mb-3 justify-content-center">
+                    <input type="text" class="form-control" name="ord_number" id="ord_number"
+                        style="font-weight:bold; max-width: 200px;"
+                        value="<?php echo $ord_number;?>" onchange="VerifyOrderNum()" placeholder="Order Number" />
+                    <button class="btn btn-success" type="button" name="PayBtn" id="PayBtn" disabled
+                        onclick="SubmitIt('pay')">Pay</button>
+                </div>
+            </div>
+        </div>
+    </div><!-- End of right side -->
 </div>
 
 <script type="text/javascript">
 
 	var actn = "<?php echo $action;?>";
-	
+
 	if (actn == "pay") {
 		window.location.replace("adiPaymentTerms.php");
 	}
-	
+
 	var eml = document.getElementById('uname').value;
 	var pwd = document.getElementById('pwd').value;
 	if (eml > '' && pwd > '') document.getElementById('cmdSubmit').disabled = false;
@@ -878,7 +860,7 @@ function VerifyOrderNum()
 			document.getElementById('uname').value = '';
 		}
 	}
-	
+
 	document.getElementById('action').value = '';
 	document.getElementById('cmdSubmit').disabled = false;
 	document.getElementById('cmdSubmit').focus();
@@ -887,7 +869,6 @@ function VerifyOrderNum()
 
 </form>
 </div>
-<script src=???https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js??? integrity=???sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ??? crossorigin=???anonymous???></script>
  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </div>
 </body>

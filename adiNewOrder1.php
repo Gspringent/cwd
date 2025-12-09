@@ -121,7 +121,7 @@ if (!isset($_POST['action'])) {
 	$origStreet	= '';
 	$origUnit	= '';
 	$selectedHome = -1;
-	
+
 	// Attempt to load data from temp record.  If not found, this is a new order.
 	$sql = "SELECT orders_temp.*, cam_id, cam_code "
 		.	"FROM orders_temp LEFT JOIN cam ON ord_cam = cam_id "
@@ -288,8 +288,8 @@ if ($err == '' && $action == "update") {
 	if (strlen($oldOrder) == 0) {
 		$action = '';
 
- 	} else {
- 		$oldOrder = str_replace("-", "_", $oldOrder);
+	} else {
+		$oldOrder = str_replace("-", "_", $oldOrder);
 		// First, does an order with that number exist?
 		$sql = "SELECT orders.*, cam.cam_active, products.*, home_active "
 			 . "FROM orders "
@@ -298,7 +298,7 @@ if ($err == '' && $action == "update") {
 			 . "LEFT JOIN products ON orders.ord_prod_id = products.prod_id "
 			 . "AND orders.ord_report_type = products.prod_type "	// prod_id may not be there
 			 . 'WHERE NOT products.prod_avail_to = "No One"';
-			 
+
 		if (is_numeric(substr($oldOrder, 0, 1))) {
 			$oldOrder = intval($oldOrder);
 		}
@@ -306,7 +306,7 @@ if ($err == '' && $action == "update") {
 			$sql .= ' AND ord_id = ' . $oldOrder;
 		} else {
 			$sql .= ' AND ord_number = "' . $oldOrder . '"';
-		}	
+		}
 //die($sql);
 		$qry = mysqli_query($conn, $sql);
 
@@ -344,7 +344,7 @@ if ($err == '' && $action == "update") {
 					 . "&nbsp;&nbsp;" . $cam_name . "<br>"
 					 . "&nbsp;&nbsp;Phone: " . $cam_primary_phone . "<br>";
 				$oldOrder = '';
-				
+
 			} elseif (strlen($prod_id) == 0) {
 				$err = "The report style from the origial order is no longer available."
 					. "<br><br>Please contact Tech Support at (877) 278-5188 and "
@@ -427,7 +427,7 @@ if ($err == '' && $action == "update") {
 							. "Please contact Tech Support at (877) 278-5188 for assistance.";
 					} else {
 						// CWD does not allow updates after 180 days.
-						
+
 						$time1 = strtotime(date('Y-m-d', strtotime($delTime)) . " +1 day");
 						$time2 = strtotime(date('Y-m-d', time()));
 						$time1 = $time2 - $time1;
@@ -554,7 +554,7 @@ if ($err == '' && $msg == ''
 		$ord_rqstr_id 	= -1;
 		$ord_rqstr_rel 	= '(Select)';
 	}
-	
+
 	if ($action == "update") {
 		// Don't update the other requestor info.
 		// If order was for HUD form, add new HUD record with that data.
@@ -828,9 +828,9 @@ if ($err == '' && $msg == '' && $action == 'update') {
 		} else {
 			$close_on = "'" . date('Y-m-d', strtotime($ord_closing_date)) . "'";
 		}
-		
+
 		// Special for CWD to change updates for old-style WA disclosures to the new RCW form.
-		if ($ord_home_state == "WA" && $ord_report_type == "Disclosure" 
+		if ($ord_home_state == "WA" && $ord_report_type == "Disclosure"
 			&& $ord_report_form == "DISCLOSURE") {
 			$ord_report_form == "RCW_64";
 			trigger_error("Form update for old WA Disclosure Update");
@@ -941,7 +941,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 /* Search methodology:
 	IF ca is selected, list comes from that CA only and includes all active homes.
 	OTHERWISE, up to 4 searches are done with changes to the WHERE:
-		1. Exact matchs to house & unit, street BEGINNING with what is entered. 
+		1. Exact matchs to house & unit, street BEGINNING with what is entered.
 		2. House, street, and unit all BEGINNING with what was entered.
 		3. House, street, and unit ANYWHERE in field.
 		4. House & unit with both spaces & dashes removed OR with spaces & dashes reversed.
@@ -970,46 +970,46 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 		$newstreet = '';
 		$tststreet = strtolower($schStreet);
 		$tststreet = PCase($tststreet);
-		if (substr($tststreet,0,3) == "1st" || stripos($tststreet, " 1st") !== false) 	
+		if (substr($tststreet,0,3) == "1st" || stripos($tststreet, " 1st") !== false)
 			$newstreet = str_ireplace("1st", "First", $tststreet);
-		if (substr($tststreet,0,3) == "2nd" || stripos($tststreet, " 2nd") !== false) 	
+		if (substr($tststreet,0,3) == "2nd" || stripos($tststreet, " 2nd") !== false)
 			$newstreet = str_ireplace("2nd", "Second", $tststreet);
-		if (substr($tststreet,0,3) == "3rd" || stripos($tststreet, " 3rd") !== false) 	
+		if (substr($tststreet,0,3) == "3rd" || stripos($tststreet, " 3rd") !== false)
 			$newstreet = str_ireplace("3rd", "Third", $tststreet);
-		if (substr($tststreet,0,3) == "4th" || stripos($tststreet, " 4th") !== false) 	
+		if (substr($tststreet,0,3) == "4th" || stripos($tststreet, " 4th") !== false)
 			$newstreet = str_ireplace("4th", "Fourth", $tststreet);
-		if (substr($tststreet,0,3) == "5th" || stripos($tststreet, " 5th") !== false) 	
+		if (substr($tststreet,0,3) == "5th" || stripos($tststreet, " 5th") !== false)
 			$newstreet = str_ireplace("5th", "Fifth", $tststreet);
-		if (substr($tststreet,0,3) == "6th" || stripos($tststreet, " 6th") !== false) 	
+		if (substr($tststreet,0,3) == "6th" || stripos($tststreet, " 6th") !== false)
 			$newstreet = str_ireplace("6th", "Sixth", $tststreet);
-		if (substr($tststreet,0,3) == "7th" || stripos($tststreet, " 7th") !== false) 	
+		if (substr($tststreet,0,3) == "7th" || stripos($tststreet, " 7th") !== false)
 			$newstreet = str_ireplace("7th", "Seventh", $tststreet);
-		if (substr($tststreet,0,3) == "8th" || stripos($tststreet, " 8th") !== false) 	
+		if (substr($tststreet,0,3) == "8th" || stripos($tststreet, " 8th") !== false)
 			$newstreet = str_ireplace("8th", "Eighth", $tststreet);
-		if (substr($tststreet,0,3) == "9th" || stripos($tststreet, " 9th") !== false) 	
+		if (substr($tststreet,0,3) == "9th" || stripos($tststreet, " 9th") !== false)
 			$newstreet = str_ireplace("9th", "Ninth", $tststreet);
-		if (substr($tststreet,0,4) == "10th" || stripos($tststreet, " 10th") !== false)	
+		if (substr($tststreet,0,4) == "10th" || stripos($tststreet, " 10th") !== false)
 			$newstreet = str_ireplace("10th", "Tenth", $tststreet);
 
-		if (substr($tststreet,0,5) == "First" || stripos($tststreet, " First") !== false) 
+		if (substr($tststreet,0,5) == "First" || stripos($tststreet, " First") !== false)
 			$newstreet = str_ireplace("First", "1st", $tststreet);
-		if (substr($tststreet,0,6) == "Second" || stripos($tststreet, " Second") !== false) 
+		if (substr($tststreet,0,6) == "Second" || stripos($tststreet, " Second") !== false)
 			$newstreet = str_ireplace("Second", "2nd", $tststreet);
-		if (substr($tststreet,0,5) == "Third" || stripos($tststreet, " Third") !== false) 
+		if (substr($tststreet,0,5) == "Third" || stripos($tststreet, " Third") !== false)
 			$newstreet = str_ireplace("Third", "3rd", $tststreet);
-		if (substr($tststreet,0,6) == "Fourth" || stripos($tststreet, " Fourth") !== false) 
+		if (substr($tststreet,0,6) == "Fourth" || stripos($tststreet, " Fourth") !== false)
 			$newstreet = str_ireplace("Fourth", "4th", $tststreet);
-		if (substr($tststreet,0,5) == "Fifth" || stripos($tststreet, " Fifth") !== false) 
+		if (substr($tststreet,0,5) == "Fifth" || stripos($tststreet, " Fifth") !== false)
 			$newstreet = str_ireplace("Fifth", "5th", $tststreet);
-		if (substr($tststreet,0,5) == "Sixth" || stripos($tststreet, " Sixth") !== false) 
+		if (substr($tststreet,0,5) == "Sixth" || stripos($tststreet, " Sixth") !== false)
 			$newstreet = str_ireplace("Sixth", "6th", $tststreet);
 		if (substr($tststreet,0,7) == "Seventh" || stripos($tststreet, " Seventh") !== false)
 			$newstreet = str_ireplace("Seventh", "7th", $tststreet);
-		if (substr($tststreet,0,6) == "Eighth" || stripos($tststreet, " Eighth") !== false) 
+		if (substr($tststreet,0,6) == "Eighth" || stripos($tststreet, " Eighth") !== false)
 			$newstreet = str_ireplace("Eighth", "8th", $tststreet);
-		if (substr($tststreet,0,5) == "Ninth" || stripos($tststreet, " Ninth") !== false) 
+		if (substr($tststreet,0,5) == "Ninth" || stripos($tststreet, " Ninth") !== false)
 			$newstreet = str_ireplace("Ninth", "9th", $tststreet);
-		if (substr($tststreet,0,5) == "Tenth" || stripos($tststreet, " Tenth") !== false) 
+		if (substr($tststreet,0,5) == "Tenth" || stripos($tststreet, " Tenth") !== false)
 			$newstreet = str_ireplace("Tenth", "10th", $tststreet);
 
 		if ($schHouse > '')	{
@@ -1072,19 +1072,19 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 				if ($t2 > '') {
 					if ($w > '') $w .= ' OR ';
 					$w .= 'home_house LIKE "%' . $t2 . '%"';
-				}				
+				}
 				if ($t3 > '') {
 					if ($w > '') $w .= ' OR ';
 					$w .= 'home_house LIKE "%' . $t3 . '%"';
-				}				
+				}
 				if ($t4 > '') {
 					if ($w > '') $w .= ' OR ';
 					$w .= 'home_house LIKE "%' . $t4 . '%"';
-				}				
+				}
 				if ($t5 > '') {
 					if ($w > '') $w .= ' OR ';
 					$w .= 'home_house LIKE "%' . $t5 . '%"';
-				}				
+				}
 				if ($w > '') $where = addWhere("(" . $w . ")", $where);
 				else $where = addWhere('home_house LIKE "%' . $schHouse . '%"',	$where);
 			} // end of search5
@@ -1101,7 +1101,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 				$where = addWhere('(home_street LIKE "%' . $schStreet . '%" '
 					. 'OR home_street LIKE "%' . $schStreet . '%")', $where);
 			}
-		} elseif ($schStreet > '') { 
+		} elseif ($schStreet > '') {
 			if ($action == 'search' || $action == 'search2') {
 				$where = addWhere('(home_street LIKE "' . $schStreet . '%" '
 					. 'OR home_street LIKE "% ' . $schStreet . '%")', $where);
@@ -1171,24 +1171,24 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 				if ($t2 > '') {
 					if ($w > '') $w .= ' OR ';
 					$w .= 'home_unit LIKE "%' . $t2 . '%"';
-				}				
+				}
 				if ($t3 > '') {
 					if ($w > '') $w .= ' OR ';
 					$w .= 'home_unit LIKE "%' . $t3 . '%"';
-				}				
+				}
 				if ($t4 > '') {
 					if ($w > '') $w .= ' OR ';
 					$w .= 'home_unit LIKE "%' . $t4 . '%"';
-				}				
+				}
 				if ($t5 > '') {
 					if ($w > '') $w .= ' OR ';
 					$w .= 'home_unit LIKE "%' . $t5 . '%"';
-				}				
+				}
 				if ($w > '') $where = addWhere("(" . $w . ")", $where);
 				else $where = addWhere('home_unit LIKE "%' . $schUnit . '%"',	$where);
 			} // end of search5
 		}
-	
+
 		if ($schState > '' && $schState != '??') {
 			$where = addWhere('home_state = "' . $schState . '"', $where);
 		}
@@ -1199,7 +1199,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 	$sql = $sql_base . $where . ' ORDER BY homes.home_street, homes.home_house, homes.home_unit';
 	$qry = mysqli_query($conn, $sql);
 	if (!$qry) {
-		trigger_error("Failed to retrieve list of homes:\r\n  Err: " . mysqli_error($conn) 
+		trigger_error("Failed to retrieve list of homes:\r\n  Err: " . mysqli_error($conn)
 			. '\r\n  SQL: ' . $sql . "\r\n");
 		$err = "Failed to retrieve list of matching homes.<br>"
 			.	"If the error persists, please contact Tech Support.";
@@ -1224,7 +1224,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 			$matches[] = $row; // this maintains the query results order
 		} // end of read while
 	} // end of good query
-	
+
 	$MatchingHomes = count($matches);
 	$badCAMcount = 0;
 	$badCAMs = array();
@@ -1232,7 +1232,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 	$badCAs = array();
 	$badHomeCount = 0;
 	$badHomes = array();
-	
+
 	if ($err == '' && $MatchingHomes > 0) {
 		//	Scan array for active cam. If all are marked inactive, message is shown.
 		foreach($matches as $id => $a) {
@@ -1248,7 +1248,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 				$badCAMcount++;
 			} // end of tests
 		} // end of foreach
-		
+
 		if ($badCAMcount == $MatchingHomes) {
 			foreach($badCAMs as $name => $a) {
 				if ($a[0] == 'early') {
@@ -1263,7 +1263,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 				}
 			}
 		}
-		
+
 		if ($err == '') {
 			//	Scan array for active ca. If all are marked inactive, message is shown.
 			foreach($matches as $id => $a) {
@@ -1289,7 +1289,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 						$err .= $a[1] . " is not yet handling orders for " . $name . ".<br>"
 							. "For assistance, please contact them at " . $a[2] . '.<br><br>';
 					} elseif ($a[0] == 'late') {
-						$err .= "As of " . date("M j, Y", strtotime($a[4])) . ', ' . $a[1] 
+						$err .= "As of " . date("M j, Y", strtotime($a[4])) . ', ' . $a[1]
 							. " stopped managing " . $name . "<br><br>";
 						if ($a[3] > -1) {
 							if ($a[3] < 2) {
@@ -1313,7 +1313,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 									$err .= 'The new management firm was shown as:<br>'
 										. '&emsp;' . $rowM[1] . '<br>';
 									if (strlen($rowM[2]) > 0) $err .= '&emsp;' . $rowM[2] . '<br>';
-									if (strlen($rowM[3]) > 0) 
+									if (strlen($rowM[3]) > 0)
 										$err .= '&emsp;' . $rowM[3] . ' ' . $rowM[4] . ' ' . $rowM[5] . '<br>';
 									if (strlen($rowM[6]) > 0) $err .= '&emsp;Phone: ' . $rowM[6] . '<br>';
 									if (strlen($rowM[8]) > 0) $err .= '&emsp;Email: ' . $rowM[8] . '<br><br>';
@@ -1329,17 +1329,17 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 				} // end of foreach
 			} // end of all homes had bad CA
 		} // end of $err still blank.
-				
+
 		if ($err == '') {
 			//	Scan array for active homes. If all are marked inactive, message is shown.
 			foreach($matches as $id => $a) {
 				if ($a['home_active'] == 'N') {
 					$matches[$id]['flag'] = 'Home';
 					$badHomes[$a['cam_name']] = $a['cam_phone_main'];
-					$badHomeCount++; 
+					$badHomeCount++;
 				} // end of active test
 			} // end of foreach
-			
+
 			if ($badHomeCount == $MatchingHomes) {
 				$err = "While we found homes matching your search, none of those homes are currently "
 					. "active in our system.<br>This could be a result of our client no longer managing the "
@@ -1352,7 +1352,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 				$err .= '<br>';
 			}
 		} // end of no errors before inactive homes test.
-		
+
 		if ($err == '') {
 			$goodHomes = 0;
 			$badHomes = array();
@@ -1375,7 +1375,7 @@ if ($err == '' && (substr($action,0,6) == "search" || ($schCA > 0 && $action == 
 				}
 				$err .= '<br>';
 			}
-		} // end of no previous errors	
+		} // end of no previous errors
 	}  // end of no prevous errors (including query) and homes found.
 
 	if ($err == '' ) {
@@ -1471,7 +1471,7 @@ session_write_close();
  :root {
 	bs-primary: #a00000;
 	bs-font-sans-serif: "Mulish",Verdana,sans-serif;
- }  
+ }
    a {
         color: #a00000 !important; /* Use !important to override Bootstrap */
     }
@@ -1707,7 +1707,7 @@ if ($err > '') {
 	$qry = mysqli_query($conn, $sql);
 
 	mysqli_close($conn);
-	echo '<br>' . $err . '<br><br>'
+	echo '<div class="alert alert-danger" role="alert">' . $err . '</div><br><br>'
 		. '<a href="javascript: window.location.replace('
 		. "'" . 'adiMain.php' . "'" . ')">Main Menu</a>';
 	die();
@@ -1726,286 +1726,255 @@ if ($err > '') {
 <?php }	?>
 
 
-<p style="margin-left:5px; margin-top:10px; margin-bottom:0px"><?php
-	if (strlen($cam_name) > 0) { ?>
-		<span class="medblue"><?php echo $cam_name;?></span><?php
-	} ?>
-	<span style="margin-right:10px; float:right">
-		<a href="javascript: Cancelled()">Don't Enter This Order</a>
-	</span>
-</p>
-<p style="text-align:center; margin-top:0px; font_size:120%; font-weight:bold">
+<div class="d-flex justify-content-between align-items-center mt-2 mb-2">
+    <div>
+        <?php if (strlen($cam_name) > 0) { ?>
+            <span class="fs-5 fw-bold adiblue"><?php echo $cam_name;?></span>
+        <?php } ?>
+    </div>
+    <div>
+        <a href="javascript: Cancelled()" class="btn btn-outline-secondary btn-sm">Don't Enter This Order</a>
+    </div>
+</div>
+
+<p class="text-center fw-bold fs-5">
 	Updating a previous order? Click <a href="javascript: ShowUpdate()">here.</a>
 </p>
 
-<table id="settings" style="width:99%; border-style:none; margin-top:10px">
-    <tr style="vertical-align:top">
-    	<td style="width:50%">
-            <table>
-            	<tr><td colspan="3" style="height:35px; text-align:center">
-                	<span  class="bigblue"><b>New Reports</b></span>
-                </td></tr>
-                <tr><td colspan="3" class="adiblue" style="padding-bottom:10px; text-align:center">
-                	<b>To order a new report, complete these fields and click 'Search For Home'.</b>
-                </td></tr>
+<div class="row">
+    <!-- Left Column: Search Form -->
+    <div class="col-md-6 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-light text-center">
+                <h4 class="mb-0 adiblue"><b>New Reports</b></h4>
+            </div>
+            <div class="card-body">
+                <p class="card-text text-center adiblue fw-bold mb-3">To order a new report, complete these fields and click 'Search For Home'.</p>
 
-<?php	if ($schCAM > 0 && $ut != "Public User") {	?>
-				<tr>
-                	<td style="height:25px; padding-left:15px">Association</td>
-                    <td colspan="2">
-                    	<select name="schCA" id="schCA" onchange="SubmitIt('assn')">
-                        	<option value="-1"<
-								?php if ($schCA == -1) echo " selected";?>(Select an Association to List all of its Homes)
-							</option>
-                    <?php	$sql = "SELECT ca_id, ca_alias FROM ca1 "
-								 . "WHERE ca_cam = " . $schCAM . ' AND ca_active = "Y" '
-								 . " ORDER BY ca_alias";
-							OptionsFromQuery($sql, 0, 1, $schCA);?>
-                		</select>
-                    </td>
-                </tr>
-<?php	} ?>
+                <?php if ($schCAM > 0 && $ut != "Public User") { ?>
+                <div class="mb-3">
+                    <label for="schCA" class="form-label">Association</label>
+                    <select name="schCA" id="schCA" class="form-select" onchange="SubmitIt('assn')">
+                        <option value="-1"<?php if ($schCA == -1) echo " selected";?>>(Select an Association to List all of its Homes)</option>
+                        <?php
+                        $sql = "SELECT ca_id, ca_alias FROM ca1 "
+                             . "WHERE ca_cam = " . $schCAM . ' AND ca_active = "Y" '
+                             . " ORDER BY ca_alias";
+                        OptionsFromQuery($sql, 0, 1, $schCA);
+                        ?>
+                    </select>
+                </div>
+                <?php } ?>
 
-                <tr>
-                    <td style="height:25px; padding-left:15px">Street Number</td>
-                    <td>
-                        <input name="schHouse" id="schHouse" size="8" value="<?php echo $schHouse;?>" />
-                    </td>
-                    <td>&nbsp;</td>
-                </tr>
-                <tr>
-                    <td style="height:25px; padding-left:15px">Street Keywords&emsp;</td>
-                    <td>
-                        <input name="schStreet" id="schStreet" size="20" value="<?php echo $schStreet;?>" />
-						<span style="color:#a00000; font-size:110%">&emsp;<b>See Example Searches &rarr;</b></span>
-                    </td>
-                </tr>
-                <tr>
-                    <td style="height:25px; padding-left:15px">Unit Number</td>
-                    <td>
-                        <input name="schUnit" id="schUnit" size="8" value="<?php echo $schUnit;?>" />
-                    </td>
-                </tr>
-                <tr>
-                    <td style="height:25px; padding-left:15px">State</td>
-                    <td>
-                        <select name="schState" id="schState" ><?php 
-							if (count($aryStates) > 2) { ?>
-								<option value="??"<?php if ($schState == "??") echo ' selected';?>
-									>??</option><?php 
-							} 
-							OptionsFromArray($aryStates, $schState);?>
+                <div class="mb-3">
+                    <label for="schHouse" class="form-label">Street Number</label>
+                    <input type="text" class="form-control" name="schHouse" id="schHouse" value="<?php echo $schHouse;?>" style="max-width: 150px;">
+                </div>
+
+                <div class="mb-3">
+                    <label for="schStreet" class="form-label">Street Keywords</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="schStreet" id="schStreet" value="<?php echo $schStreet;?>">
+                        <span class="input-group-text"><a href="javascript: ShowExamples()" style="text-decoration:none;">See Examples</a></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="schUnit" class="form-label">Unit Number</label>
+                    <input type="text" class="form-control" name="schUnit" id="schUnit" value="<?php echo $schUnit;?>" style="max-width: 150px;">
+                </div>
+
+                <div class="mb-3">
+                    <label for="schState" class="form-label">State</label>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <select name="schState" id="schState" class="form-select" style="max-width: 200px;">
+                            <?php
+                            if (count($aryStates) > 2) { ?>
+                                <option value="??"<?php if ($schState == "??") echo ' selected';?>>??</option><?php
+                            }
+                            OptionsFromArray($aryStates, $schState);?>
                         </select>
-                        <span style="float:right; font-size:smaller">
-                			<a href="javascript: ClearSearch()">Clear all search fields.</a>
-						</span>
-                    </td>
-                </tr>
+                        <a href="javascript: ClearSearch()" class="small">Clear all search fields</a>
+                    </div>
+                </div>
 
-                <tr>
-                    <td colspan="2" style="text-align:center; padding-top:15px">
-                        <input type="button" name="cmdSearch" id="cmdSearch" value="Search For Home" onclick="Search()" />
-                    </td>
-                </tr>
-                <tr>
-                	<td colspan="3" style="padding-top:15px; text-align:center">
-                    	Searching for a vacant lot, boat slip or storage locker?
-                        <br>Click <a href="javascript: SearchHelp('spcl')">here</a> for info.<br>
-						<p></p>
-							<div class="p-1 mb-1"><a href="javascript: SearchHelp('top')" class="fw-bolder">Need Help?  Click Here</a></div>
-                    </td>
-                </tr>
-                <tr><td colspan="3" style="height:5px"></td></tr>
-            </table>
-        </td>
-        <td style="vertical-align:top">
-        	<table id="examples_tbl" class="card float-end">
-            	<tr>
-            		<td colspan="3" class="card-header" style="height:35px; text-align:center">
-                		<div><b>Example Searches</b></div>
-                    </td>
-                </tr>
-        		<tr>
-        			<td colspan="3" style="padding-top:0px">
-        				<b>Example 1:</b>&emsp;If the address is&ensp;<b>712 Bent Creek Circle, Apt #5A</b>
-        			</td>
-        		</tr>
-        		<tr>
-        			<td style="width:20px">&nbsp;</td>
-        			<td>Street Number</td>
-					<td><input readonly size="8" value="712" /></td>
-        		</tr>
-        		<tr>
-        			<td>&nbsp;</td>
-        			<td>Street Keywords</td>
-        			<td><input readonly size="20" value="Bent Creek" /></td>
-        		</tr>
-        		<tr>
-        			<td>&nbsp;</td>
-        			<td>Unit Number</td>
-        			<td><input readonly size="8" value="5A" /></td>
-        		</tr>
-        		<tr>
-        			<td colspan="3" style="padding-top:20px">
-        				<b>Example 2:</b>&emsp;If the address is&ensp;<b>2030 15th Avenue N.W. Unit C-7</b>
-        			</td>
-        		</tr>
-         		<tr>
-        			<td>&nbsp;</td>
-        			<td>Street Number</td>
-					<td><input readonly size="8" value="2030" /></td>
-        		</tr>
-        		<tr>
-        			<td>&nbsp;</td>
-        			<td>Street Keywords</td>
-        			<td><input readonly size="20" value="15" /></td>
-        		</tr>
-        		<tr>
-        			<td>&nbsp;</td>
-        			<td>Unit Number</td>
-        			<td><input readonly size="8" value="C-7" /></td>
-        		</tr>
-            	<tr>
-            		<td colspan="3" class="adiblue" style="padding-top:15px; text-align:center">
-            			<b><a href="javascript: ShowExamples()">More Examples</a></b>
-            		</td>
-            	</tr>
-        	</table>
-        	<table id="updates_tbl">
-            	<tr>
-            	  <td class="bigblue" style="height:35px; text-align:center">
-            	  	<b>Updates</b>
-            	  </td>
-            	</tr>
-                <tr>
-                  <td>
-                    	If you have already ordered a report for a specific home/unit, you may qualify to purchase an Update Report at a lower cost.*  To determine if an Update Report is available, enter the original Order Number below and click the &quot;Update&quot; button.
-              </td></tr>
+                <div class="d-grid gap-2 mt-4">
+                    <button type="button" name="cmdSearch" id="cmdSearch" class="btn btn-primary" onclick="Search()" style="background-color: #a00000; border-color: #a00000;">Search For Home</button>
+                </div>
 
-                <tr style="vertical-align:middle">
-                <td style="height:40px; text-align:center">
-                    	<input type="text" name="oldOrder" id="oldOrder" size="16" onchange="ChangedUpdate()" value="<?php echo $oldOrder;?>" />
-                </td></tr>
-                <tr><td style="text-align:center">
-                    	<input type="button" name="cmdUpdate" id="cmdUpdate" value="Update" onclick="CheckForUpdate()" />
-                </td></tr>
-                <tr>
-                  <td class="smallnote" style="padding-top:25px">
-           	  		*Terms for Update Report availability and prices are set by our individual clients and can vary from report type to report type. Updates are not offered for &quot;custom&quot; reports.
-           	  	  </td>
-           	  	</tr>
-           	  	<tr>
-           	  	  <td style="padding-top:20px; text-align:center">
-           	  	  	<b><a href="javascript:HideUpdate()">Show Search Examples</a></b>
-           	  	  </td>
-           	  	</tr>
-            </table>
-    	</td>
-    </tr>
-</table>
+                <div class="text-center mt-3">
+                    <p class="small mb-1">Searching for a vacant lot, boat slip or storage locker? <a href="javascript: SearchHelp('spcl')">Click here</a>.</p>
+                    <a href="javascript: SearchHelp('top')" class="fw-bold">Need Help? Click Here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Examples and Updates -->
+    <div class="col-md-6 mb-3">
+        <!-- Example Searches Card -->
+        <div id="examples_tbl" class="card shadow-sm mb-3">
+            <div class="card-header bg-light text-center">
+                <b>Example Searches</b>
+            </div>
+            <div class="card-body">
+                <p><b>Example 1:</b>&emsp;If the address is&ensp;<b>712 Bent Creek Circle, Apt #5A</b></p>
+                <div class="row mb-2">
+                    <label class="col-sm-4 col-form-label col-form-label-sm">Street Number</label>
+                    <div class="col-sm-8"><input type="text" readonly class="form-control form-control-sm" value="712"></div>
+                </div>
+                <div class="row mb-2">
+                    <label class="col-sm-4 col-form-label col-form-label-sm">Street Keywords</label>
+                    <div class="col-sm-8"><input type="text" readonly class="form-control form-control-sm" value="Bent Creek"></div>
+                </div>
+                <div class="row mb-3">
+                    <label class="col-sm-4 col-form-label col-form-label-sm">Unit Number</label>
+                    <div class="col-sm-8"><input type="text" readonly class="form-control form-control-sm" value="5A"></div>
+                </div>
+
+                <p class="mt-3"><b>Example 2:</b>&emsp;If the address is&ensp;<b>2030 15th Avenue N.W. Unit C-7</b></p>
+                <div class="row mb-2">
+                    <label class="col-sm-4 col-form-label col-form-label-sm">Street Number</label>
+                    <div class="col-sm-8"><input type="text" readonly class="form-control form-control-sm" value="2030"></div>
+                </div>
+                <div class="row mb-2">
+                    <label class="col-sm-4 col-form-label col-form-label-sm">Street Keywords</label>
+                    <div class="col-sm-8"><input type="text" readonly class="form-control form-control-sm" value="15"></div>
+                </div>
+                <div class="row mb-2">
+                    <label class="col-sm-4 col-form-label col-form-label-sm">Unit Number</label>
+                    <div class="col-sm-8"><input type="text" readonly class="form-control form-control-sm" value="C-7"></div>
+                </div>
+
+                <div class="text-center mt-3">
+                    <a href="javascript: ShowExamples()"><b>More Examples</b></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Updates Card -->
+        <div id="updates_tbl" class="card shadow-sm" style="display:none;">
+            <div class="card-header bg-light text-center">
+                <h4 class="mb-0 adiblue"><b>Updates</b></h4>
+            </div>
+            <div class="card-body text-center">
+                <p>If you have already ordered a report for a specific home/unit, you may qualify to purchase an Update Report at a lower cost.* To determine if an Update Report is available, enter the original Order Number below and click the "Update" button.</p>
+
+                <div class="input-group mb-3 justify-content-center">
+                    <input type="text" name="oldOrder" id="oldOrder" class="form-control" style="max-width: 200px;" onchange="ChangedUpdate()" value="<?php echo $oldOrder;?>" placeholder="Original Order #">
+                    <button class="btn btn-primary" type="button" name="cmdUpdate" id="cmdUpdate" onclick="CheckForUpdate()">Update</button>
+                </div>
+
+                <p class="small text-muted mt-3">*Terms for Update Report availability and prices are set by our individual clients and can vary from report type to report type. Updates are not offered for "custom" reports.</p>
+
+                <div class="mt-3">
+                    <a href="javascript:HideUpdate()"><b>Show Search Examples</b></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 <?php
 if ($action == "search" || $action == "assn") {
 	// Show the results message.
+    $alertClass = "alert-info";
     if ($schType == "none" && $action == "assn") {
-    	$txt = 'There are no homes on file for the selected association.';
+	$txt = 'There are no homes on file for the selected association.';
+        $alertClass = "alert-warning";
     } elseif ($schType == "none") {
         $txt = 'There are no homes that match your search criteria.  Try making the '
 			.	'search less specific by removing or changing one of the fields.';
+        $alertClass = "alert-warning";
     } elseif ($schType == "too many") {
         $txt = "Too many homes match your search criteria.  Try making the search more specific "
 			.	"by adding information to one of the fields.";
 		$recs = 0;
+        $alertClass = "alert-warning";
     } else {
         $txt = $recs . " matching homes were found. To continue, click 'Select' beside the home/unit and association for your order.";
+        $alertClass = "alert-success";
 	} ?>
 
-	<p style="text-align:center; color:#0000FF"><b><?php echo $txt;?></b></p><?php
+	<div class="alert <?php echo $alertClass; ?> text-center fw-bold" role="alert">
+        <?php echo $txt;?>
+    </div><?php
 }
 
 if ($recs > 0) { ?>
 
-<table style="border-style:none; border-spacing:2px">
-	<tr style="vertical-align:top">
-		<th style="width:50px">&nbsp;</th>
-        <th style="padding-left:5px; text-align:left">Address</th>
-        <th style="padding-left:5px; padding-right:5px; text-align:left">Unit</th>
-<?php 	if ($action != 'assn') { ?>
-            <th style="text-align:left; padding-left:5px; padding-right:5px">City</th>
-            <th style="text-align:left; padding-left:5px; padding-right:5px">State</th>
-            <th style="text-align:left; padding-left:5px; padding-right:5px">Zip</th>
-<?php 		if ($schCA < 1) { ?>
-            	<th style="text-align:left; padding-left:5px; padding-right:5px">Association</th>
-<?php		} ?>
-			<th style="text-align:left; padding-left:5px; padding-right:5px">Assn. Type</th>
-<?php
-			if ($schCAM < 1) { ?>
-				<th style="text-align:left; padding-left:5px; padding-right:5px">Managed By</th>
-<?php 		}
-		} ?>
-    </tr>
-    <tr style="border-collapse:collapse">
-    	<td style="height:3px"></td>
-    	<td colspan="3" style="height:3px; border-top:solid 1px"></td>
-<?php 	if ($action != 'assn') { ?>
-    		<td colspan="4" style="height:3px; border-top:solid 1px"></td>
-<?php		if ($schCAM < 1) { ?>
-    		<td style="height:3px; border-top:solid 1px"></td>
-<?php 		}
-		} ?>
-    </tr>
-
-<?php
-
-	foreach($matches as $key => $a) {
-		extract($a);
-		if (strlen($flag) == 0) { ?>
-    <tr>
-        <td style="padding-left:5px; padding-right:5px; text-align:center"><a href="javascript: SelectedHome('<?php echo $home_id;?>')">Select</a></td>
-        <td style="padding-left:5px; padding-right:2px"><?php echo $home_addr;?></td>
-        <td style="padding-left:5px; padding-right:5px"><?php echo $home_unit;?></td>
-<?php		if ($action != 'assn') {  ?>
-                <td style="padding-left:5px; padding-right:5px"><?php echo $home_city;?></td>
-                <td style="padding-left:5px; padding-right:5px"><?php echo $home_state;?></td>
-                <td style="padding-left:5px; padding-right:5px"><?php echo $home_zip;?></td>
-<?php			if ($schCA < 1) { ?>
-                	<td style="padding-left:5px; padding-right:5px"><?php echo $ca_name;?></td>
-<?php 			}
-				$t = '';
-				if ($ca_relationship == "M") $t = "Master";
-				elseif ($ca_relationship == "S")	$t = "Sub";
-				elseif ($ca_relationship == "L")	$t = "Landscape";
-				else $t = "Independent"; ?>
-                <td style="padding-left:5px; padding-right:5px"><?php echo $t;?></td>
-<?php
-				if ($schCAM < 1) {	?>
-					<td style="padding-left:5px; padding-right:5px"><?php echo $cam_name;?></td>
-<?php 			}
-			} ?>
-	</tr><?php
-		} // end of good home
-	}	// end of foreach
-?>
-    <tr><td colspan="9" style="height:10px; border-bottom:solid 1px"></td></tr>
-    <tr>
-    	<td colspan="4">End of list.&nbsp;&nbsp;<?php
-	if ($schType == "assn") { ?>
-    		<a href="#top">Top</a><?php
-    } ?>
-    	</td>
-    </tr>
-</table>
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th scope="col" style="width: 80px;"></th>
+                <th scope="col">Address</th>
+                <th scope="col">Unit</th>
+                <?php if ($action != 'assn') { ?>
+                    <th scope="col">City</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Zip</th>
+                    <?php if ($schCA < 1) { ?>
+                        <th scope="col">Association</th>
+                    <?php } ?>
+                    <th scope="col">Assn. Type</th>
+                    <?php if ($schCAM < 1) { ?>
+                        <th scope="col">Managed By</th>
+                    <?php }
+                } ?>
+            </tr>
+        </thead>
+        <tbody>
+        <?php
+        foreach($matches as $key => $a) {
+            extract($a);
+            if (strlen($flag) == 0) { ?>
+            <tr>
+                <td class="text-center"><a href="javascript: SelectedHome('<?php echo $home_id;?>')" class="btn btn-sm btn-success">Select</a></td>
+                <td><?php echo $home_addr;?></td>
+                <td><?php echo $home_unit;?></td>
+                <?php if ($action != 'assn') {  ?>
+                    <td><?php echo $home_city;?></td>
+                    <td><?php echo $home_state;?></td>
+                    <td><?php echo $home_zip;?></td>
+                    <?php if ($schCA < 1) { ?>
+                        <td><?php echo $ca_name;?></td>
+                    <?php }
+                    $t = '';
+                    if ($ca_relationship == "M") $t = "Master";
+                    elseif ($ca_relationship == "S")	$t = "Sub";
+                    elseif ($ca_relationship == "L")	$t = "Landscape";
+                    else $t = "Independent"; ?>
+                    <td><?php echo $t;?></td>
+                    <?php if ($schCAM < 1) {	?>
+                        <td><?php echo $cam_name;?></td>
+                    <?php }
+                } ?>
+            </tr><?php
+            } // end of good home
+        }	// end of foreach
+        ?>
+        </tbody>
+    </table>
+</div>
+<div class="mt-2 mb-4">
+    End of list.
+    <?php if ($schType == "assn") { ?>
+        <a href="#top" class="float-end">Top</a>
+    <?php } ?>
+</div>
 
 <?php
 	if ($ut == "Public User" && $action == "search") {
 		if ($recs > 1) {	?>
-		<p><b><span class="adiblue">
-Remember:</span></b>&ensp;A given home/unit may be a member of more than one association.  
-This may be a master and sub, or a regular association and a recreation or landscape maintenance association.  
-If an address is listed twice, please be sure that you are choosing the correct association. <b><i>In these 
-cases you may be required to purchase both reports.</i></b>  Contact management for clarification.
-	</p>
+        <div class="alert alert-warning">
+		<p class="mb-0"><b>Remember:</b>&ensp;A given home/unit may be a member of more than one association.
+		This may be a master and sub, or a regular association and a recreation or landscape maintenance association.
+		If an address is listed twice, please be sure that you are choosing the correct association. <b><i>In these
+		cases you may be required to purchase both reports.</i></b>  Contact management for clarification.
+		</p>
+        </div>
 <?php
 		} // end of > 1 recs
 	} // end of public user
@@ -2040,25 +2009,26 @@ if ($ut == "Public User" && ($schType == "none" || $schType == "too many")) {
 
 	$eml = str_replace(" ", "%20", $eml);
 ?>
-<p><span class="adiblue"><b>
-Can't find the home you're looking for?</b>  See our <a href="javascript: SearchHelp('')">search tips</a>.</span><br>
-If you have followed the examples and the home/unit you are searching for is still not listed, it may no longer be 
-managed by one of our clients or may be entered into our system incorrectly.  Feel free to 
-<a href="mailto:support@resaledocpro.com?subject=Need help finding home&body=<?php echo $eml;?>">email us</a> 
-if you think we can help.  Be sure to include the full USPS address of the home (including the unit number, if applicable), 
-the name of the association and the name of the management company in the spaces provided in the email.</p>
+<div class="alert alert-secondary">
+    <p><span class="adiblue fw-bold">Can't find the home you're looking for?</span> See our <a href="javascript: SearchHelp('')">search tips</a>.</p>
+    <p class="mb-0">If you have followed the examples and the home/unit you are searching for is still not listed, it may no longer be
+    managed by one of our clients or may be entered into our system incorrectly.  Feel free to
+    <a href="mailto:support@resaledocpro.com?subject=Need help finding home&body=<?php echo $eml;?>">email us</a>
+    if you think we can help.  Be sure to include the full USPS address of the home (including the unit number, if applicable),
+    the name of the association and the name of the management company in the spaces provided in the email.</p>
+</div>
 <?php
 } 	// end of public user and none or too many ?>
 
 <script type="text/javascript">
-	if (document.getElementById('updateHide').value = 'Y') {
+	if (document.getElementById('updateHide').value == 'Y') {
 		document.getElementById('examples_tbl').style.display = '';
 		document.getElementById('updates_tbl').style.display = 'none';
 	} else {
 		document.getElementById('examples_tbl').style.display = 'none';
 		document.getElementById('updates_tbl').style.display = '';
 	}
-	
+
 	if (actn.substring(0,6) == 'search' && actn.length > 6) {
 //		alert(actn);
 		window.adiNewOrder1.submit();

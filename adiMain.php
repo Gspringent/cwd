@@ -547,14 +547,19 @@ if ($action == "goto" && $lnk > '') {
     }
 	.form-control:focus {
 		  border-color: #a00000 !important;
-  	 	  hover-color: #a00000 !important;
+		  hover-color: #a00000 !important;
 		  focus-color: #a00000 !important;
     }
 	input {
 		border-color: #a00000 !important;
-  		hover-color: #a00000 !important;
-  		focus-color: #a00000 !important;
-  	}
+		hover-color: #a00000 !important;
+		focus-color: #a00000 !important;
+	}
+    /* Simple Sidebar Styles */
+    .sidebar {
+        min-height: calc(100vh - 80px);
+        box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+    }
  </style>
 
 
@@ -584,10 +589,6 @@ a { color:rgb(#a00000); text-decoration:none }
 a:hover { color:rgb(#a00000); font-weight:bold; font-size:105%; text-decoration:underline }
 a.red { color:#F00 }
 a.black { color:#000 }
-.auto-style1 {
-	font-weight: bold;
-	font-size: 125%;
-}
 </style>
 
 <script type="text/javascript">
@@ -731,7 +732,7 @@ function OrderSearch()
 	if (ord.length > 8) ord = ord.substring(4);	// CWD_00000004
 
 	// remove non-numeric
-	ord = ord.replace(/[^0-9]/g, '');	
+	ord = ord.replace(/[^0-9]/g, '');
 
 	// remove leading zeros
 	ord = ord.replace(/^0+/, '');
@@ -783,7 +784,7 @@ function ShowRevenueDialog()
 {
 	var url = "adiRevenueDialog.html";
 	var opt = "location=0, status=0, toolbar=0, menubar=0, directories=0, width=750, height=450, "
-		 	+ "top=50, left=200, scrollbars=1";
+			+ "top=50, left=200, scrollbars=1";
 	window.open(url, "revenueDlg", opt);
 }
 
@@ -831,363 +832,226 @@ td.dashred {
 </head>
 
 <body>
-<div class="container">
+<div class="container-fluid">
 
 <form name="adiMain" action="adiMain.php" method="post">
 <?php PageHeader('Main Menu');?>
+
+<nav class="navbar navbar-light bg-light d-md-none mb-3">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <span class="navbar-brand mb-0 h1">Menu</span>
+  </div>
+</nav>
 <input type="hidden" name="camname" id="camname" 	value="<?php echo $camname;?>" />
 <input type="hidden" name="action"  id="action"  	value="<?php echo $action;?>" />
 <input type="hidden" name="uid" 	id="uid" 	 	value="N" />
 <input type="hidden" name="usertype" id="usertype" 	value="" />
 <input type="hidden" name="newcam"	id="newcam"		value="-1" />
 
-<table style="width: 99%; border-style: none; border-spacing: 0px; padding: 0px">
 <?php
 	if ($_SESSION['sn_user_type'] == "System Admin") {	?>
-    <tr>
-    	<td colspan="3" style="text-align: center; padding-top:10px">
-            <input type="button" class="btn btn-outline-danger" value="Billing"	onclick="MoveForward('billing')" />&nbsp;&nbsp;
-            <input type="button" class="btn btn-outline-danger" value="Admin Utilities" 	onclick="Admins()" />&nbsp;&nbsp;
-            <input type="button" class="btn btn-outline-danger" value="Chargebacks" onclick="ShowChargebacks()" />&nbsp;&nbsp;
+    <div class="row mt-2">
+	<div class="col text-center">
+            <input type="button" class="btn btn-outline-danger btn-sm" value="Billing"	onclick="MoveForward('billing')" />&nbsp;
+            <input type="button" class="btn btn-outline-danger btn-sm" value="Admin Utilities" 	onclick="Admins()" />&nbsp;
+            <input type="button" class="btn btn-outline-danger btn-sm" value="Chargebacks" onclick="ShowChargebacks()" />&nbsp;
             <?php if($un == 3) { ?>
-	            <input type="button" class="btn btn-outline-danger" value="Pages" 		onclick="Pages()" />&nbsp;&nbsp;
-	            <input type="button" class="btn btn-outline-danger" value="Session" 	onclick="Session()" />&nbsp;&nbsp;
-	            <input type="button" class="btn btn-outline-danger" value="PHP" 		onclick="PHP()" />&nbsp;&nbsp;
-	            <input type="button" class="btn btn-outline-danger" value="MySQL" 		onclick="MySQL()" />&nbsp;&nbsp;
+	            <input type="button" class="btn btn-outline-danger btn-sm" value="Pages" 		onclick="Pages()" />&nbsp;
+	            <input type="button" class="btn btn-outline-danger btn-sm" value="Session" 	onclick="Session()" />&nbsp;
+	            <input type="button" class="btn btn-outline-danger btn-sm" value="PHP" 		onclick="PHP()" />&nbsp;
+	            <input type="button" class="btn btn-outline-danger btn-sm" value="MySQL" 		onclick="MySQL()" />&nbsp;
 	        <?php } ?>
-           	<input type="button" class="btn btn-outline-danger" value="Maintenance"	onclick="Maintenance()" />&nbsp;&nbsp;
-        </td>
-	</tr>
+		<input type="button" class="btn btn-outline-danger btn-sm" value="Maintenance"	onclick="Maintenance()" />&nbsp;
+        </div>
+	</div>
 <?php
 	}
 ?>
-    <tr><td colspan="3" style="height: 10px"></td></tr>
-    <tr>
-    	<td colspan="2">
-    		<table style="width: 99%; border-style: none; border-spacing: 0px; padding: 0px">
 
-				<tr>
-                    <td style="color:rgb(#a00000); font-size:16pt; font-weight:bold">
-						&nbsp;<?php echo $_SESSION['sn_user_short_name'];?>
-                    </td>
-				</tr>
-                <tr><td colspan="2" style="height: 10px"></td></tr>
+<div class="row mt-3">
+    <!-- Sidebar Navigation -->
+    <div id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+        <div class="position-sticky pt-3">
+            <h5 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted d-none d-md-block">
+              <span>Actions</span>
+            </h5>
+            <div class="list-group list-group-flush">
+                <?php
+                $c = count($aryOffices);
+                $x = 1;
+                if ($c > 0) {
+                    foreach($aryOffices as $i => $v) { ?>
+                        <a href="javascript: SwitchCAMs('<?php echo $i;?>')" class="list-group-item list-group-item-action">Switch to <?php echo $v;?></a><?php
+                    }
+                }
 
-                <tr>
-                    <td><?php
-					if ($cam != 6) { ?>
-                        <span class="adiblue" style="font-size:110%">&nbsp;<b><?php
-                        	echo $cam_name_display; ?></b></span>
-						<span style="font-size: smaller">&emsp;(Via = <?php 
-							echo $_SESSION['sn_via'];?>)</span><?php
-					} ?>
-                        <input type="hidden" name="cam" id="cam" value="<?php echo $cam;?>" />
-                    </td>
-                </tr>
-            </table>
-		</td>
-        <td style="vertical-align: top">
-    		<table style="border-style: none; border-spacing: 0px; padding: 0px; float: right">
-			    <tr id="ordersearchRow">
-			        <td style="text-align:right">
-			        	<span class="adiblue"><b>Go to Order:&nbsp;</b></span>
-			        	<input type="text" name="findord" id="findord" value=""
-			        		size="10" onchange="OrderSearch()" />
-			        </td>
-			    </tr>
-       	</table>
-        </td>
-    </tr>
-
-	<tr>
-    	<td colspan="3" style="padding-bottom:20px; padding-top:5px; vertical-align:middle; color:rgb(#a00000); text-align:center; 	font-weight:bold; font-size:110%">
-    		Important!&nbsp;&nbsp;Do not use your browser's "Back" button.  Navigate <u>only</u> by using the buttons and links we provide.
-        </td>
-    </tr>
-
-	<tr>
-	<td style="width: 25%; vertical-align: top">
-    	<table style="font-size:16px; padding-left:2px; width: 100%; border-style: none; border-spacing: 3px">
-            <tr>
-                <td style="padding-bottom:20px; font-size:130%">
-                    <b>What would you like to do?</b>
-                </td>
-            </tr>
-<?php
-	$c = count($aryOffices);
-	$x = 1;
-	if ($c > 0) {
-		foreach($aryOffices as $i => $v) { ?>
-			<tr>
-				<td<?php if($c == $x) echo ' style="padding-bottom: 8px"';?>>
-            		<a href="javascript: SwitchCAMs('<?php echo $i;?>')">Switch to <?php
-            			echo $v;?></a>
-				</td>
-			</tr><?php
-		}
-	}
-
-	if ($oldOrder == 'Y') {
-		$oldtext = '';
-		if ($ord_report_type > '') $oldtext .= $ord_report_type . " for ";
-		$oldtext .= trim($ord_home_house . " " . $ord_home_street);
-		if ($ord_home_unit > '') $oldtext .= " # " . $ord_home_unit;
-		if ($ord_escrow_num > '') {
-			if ($ord_report_type == "Escrow") $oldtext .= "<br>Escrow # ";
-			elseif ($ord_report_type == "Lender")	$oldtext .= "<br>Loan # ";
-			$oldtext .= $ord_escrow_num;
-		}
-//		$oldtext .= ", " . $ord_home_city . ", " . $ord_home_state;
-		?>
-		<tr>
-        	<td>
-            	<a href="javascript: SubmitIt('goold')">Finish Incomplete Order</a>
-            </td>
-        </tr>
-		<tr><td style="padding-top:2px; padding-bottom:8px; padding-left:10px; font-size: smaller">
-			<?php echo $oldtext;?>
-		</td></tr>
-<?php
-	} ?>
-
-    	<tr><td>
-			<a href="javascript: NewOrder()"><b>Start a New Order</b></a>
-        </td></tr>
-
-<?php
-	    if ($ut == "Public User") {	?>
-        	<tr><td style="padding-top:20px">
-				<a href="javascript: MoveForward('orders')">My Orders</a>
-            </td></tr><?php
-/*
-	    	if ($ur == "Appraiser") { ?>
-	    		<tr>
-	    			<td style="padding-top:20px">
-	    				<a href="javascript: MoveForward('appraiser')">Appraiser Information</a>
-	    			</td>
-	    		</tr><?php
-	    	}
-	 	} elseif ($ut == "Insurance Agent") { ?>
-        	<tr><td style="padding-top:20px">
-			<a href="javascript: MoveForward('agent')">Edit Association Insurance Data</a>
-            </td></tr><?php
-*/
-		} else { // everyone else
-
-			if ($ut != "Doc Admin" && $ut != "Inspector" && $ut != "Insurance Agent") { ?>
-                <tr><td style="padding-top:20px">
-                    <a href="javascript: MoveForward('orders')">Orders</a>
-                </td></tr><?php
-			}
-
-/*			if ($admin || $_SESSION['sn_can_inspect'] == "Y") {
-				if (($ut == "System Admin" && $cam == 0)
-					|| ($cam > 0 && $cam_inspections_enable != 'N')) { ?>
-				<tr><td>
-					<a href="javascript: MoveForward('inspect')">Inspections</a>
-				</td></tr><?php
-				}
-			}
-//			if ($_SESSION['sn_can_edit'] == "Y" && $ut != "Inspector") {
-*/
-			if ($ut != "Inspector") { ?>
-                <tr><td>
-                    <a href="javascript: MoveForward('assns')">Associations</a>
-                </td></tr><?php
-				if ($ut != "Doc Admin") { ?>
-                <tr><td>
-                    <a href="javascript: MoveForward('homes')">Homes</a>
-                </td></tr><?php
-				}
-			}
-			if ($_SESSION['sn_can_docs'] == "Y") { ?>
-                <tr><td>
-	                <a href="javascript: MoveForward('docs')" >Documents</a>
-                </td></tr><?php
-			}
-			if ($admin || $ut == "Customer Service") { ?>
-                <tr><td>
-	            	<a href="javascript: MoveForward('users')">Users</a>
-                </td></tr>
-
-				<tr><td style="height: 12px"></td></tr><?php
-/*
-	    	if ($ut == "System Admin" || ($cam == 12 && $ut == "Client Admin") ) { ?>
-	    		<tr>
-	    			<td>
-	    				<a href="javascript: MoveForward('appraiser')">Appraiser Information</a>
-
-	    			</td>
-	    		</tr><?php
-	    	}
-*/
-			if ($admin || $ut == "Principal") { ?>
-            	<tr><td>
-	                <a href="javascript: MoveForward('utilities')">Client Utilities</a>
-                </td></tr>
-<!--
-            	<tr><td>
-	                <a href="javascript: MoveForward('insurance')">Insurance Summary</a>
-                </td></tr>
--->
-				<tr><td>
-	                <a href="javascript: MoveForward('reports')">Management Reports</a>
-				</td></tr>
-                <tr><td style="height: 12px"></td></tr><?php
-
-                if ($cam > 0) { ?>
-                <tr><td>
-                    <a href="javascript: ClientSettings()">Client Settings</a>
-                </td></tr><?php
+                if ($oldOrder == 'Y') {
+                    $oldtext = '';
+                    if ($ord_report_type > '') $oldtext .= $ord_report_type . " for ";
+                    $oldtext .= trim($ord_home_house . " " . $ord_home_street);
+                    if ($ord_home_unit > '') $oldtext .= " # " . $ord_home_unit;
+                    if ($ord_escrow_num > '') {
+                        if ($ord_report_type == "Escrow") $oldtext .= "<br>Escrow # ";
+                        elseif ($ord_report_type == "Lender")	$oldtext .= "<br>Loan # ";
+                        $oldtext .= $ord_escrow_num;
+                    }
+                    ?>
+                    <a href="javascript: SubmitIt('goold')" class="list-group-item list-group-item-action list-group-item-warning">
+                        <b>Finish Incomplete Order</b><br>
+                        <small><?php echo $oldtext;?></small>
+                    </a>
+                <?php
                 } ?>
-                <tr><td>
-               		<a href="javascript: MoveForward('products');">Offered Reports</a>
-                </td></tr><?php
-			} ?>
 
-                <tr><td>
-               		<a href="javascript: MoveForward('lenders');">Automated Lender Forms</a>
-                </td></tr>                <tr><td>
-	                <a href="javascript: Attorneys()">Attorneys</a>
-                </td></tr>
-<!--
-                <tr><td>
-	                <a href="javascript: MoveForward('agents')">Insurance Agents</a>
-                </td></tr>
--->
-                <tr><td>
-	                <a href="javascript: MgmtFirms()">Other Management Firms</a>
-                </td></tr><?php
-/*				if ($ut == "System Admin" || ($admin && $jenark)) { ?>
-				<tr><td>
-	                <a href="javascript: MoveForward('jenarkinfo')">Jenark Updates</a>
-                </td></tr><?php
-				}
-*/
-			}
-		}
-		// These 3 are for all users.
-?>
-				<tr><td style="height: 10px"></td></tr>
-                <tr><td>
-					<a href="javascript: Personal()">Edit Personal Settings</a>
-                </td></tr>
-				<tr><td style="height: 10px"></td></tr>
-            	<tr>
-                    <td>
-                    	<a href="javascript: ShowPrivacy()">Privacy Policy</a>
-                    </td>
-                </tr>
-				<tr><td style="height: 10px"></td></tr>
-                <tr><td>
-					<a href="javascript: Logout()">Log Out</a>
-                </td></tr>
-			</table>
-        </td>
-	
+                <a href="javascript: NewOrder()" class="list-group-item list-group-item-action text-danger fw-bold">Start a New Order</a>
 
-        <td style="width:50%; vertical-align:top">
-        	<table style="border:3px solid rgb(#a00000); background-color:<?php echo $backcolor;?>;
-        		color:<?php echo $fontcolor;?>; width:100%; border-spacing:5px"><?php
-	if ($admin || $ut == "Customer Service") { ?>
+                <?php
+                if ($ut == "Public User") {	?>
+                    <a href="javascript: MoveForward('orders')" class="list-group-item list-group-item-action">My Orders</a><?php
+                } else { // everyone else
 
-                <tr><td style="padding-top:20px; font-size:150%; line-height:125%; text-align:center">
-                	<b>Welcome to Resale Doc Pro!</b>
-                </td></tr>
+                    if ($ut != "Doc Admin" && $ut != "Inspector" && $ut != "Insurance Agent") { ?>
+                        <a href="javascript: MoveForward('orders')" class="list-group-item list-group-item-action">Orders</a><?php
+                    }
 
-              	<tr><td style="padding-top:5px; padding-right:10px">This new resale reports program is very similar to one you've used before. We hope it meets 
-				your needs and you find it easy to use.
-				</td></tr>
+                    if ($ut != "Inspector") { ?>
+                        <a href="javascript: MoveForward('assns')" class="list-group-item list-group-item-action">Associations</a><?php
+                        if ($ut != "Doc Admin") { ?>
+                            <a href="javascript: MoveForward('homes')" class="list-group-item list-group-item-action">Homes</a><?php
+                        }
+                    }
+                    if ($_SESSION['sn_can_docs'] == "Y") { ?>
+                        <a href="javascript: MoveForward('docs')" class="list-group-item list-group-item-action">Documents</a><?php
+                    }
+                    if ($admin || $ut == "Customer Service") { ?>
+                        <a href="javascript: MoveForward('users')" class="list-group-item list-group-item-action">Users</a><?php
 
-               	<tr><td style="padding-top:10px; padding-right:10px; font-size:90%"><b>Questions?</b> - We try to make all of our program features as self-explanatory as possible but, if you have any questions, or just need a "refresher", contact Tech Support.  We can walk you through the process, and even 
-				show you how it's done using Microsoft Teams!</td></tr>
+                    if ($admin || $ut == "Principal") { ?>
+                        <a href="javascript: MoveForward('utilities')" class="list-group-item list-group-item-action">Client Utilities</a>
+                        <a href="javascript: MoveForward('reports')" class="list-group-item list-group-item-action">Management Reports</a><?php
 
-                <tr><td style="padding-top:10px; padding-right:10px;font-size:80%"><b><i>
-If you find issues with the program or just need a little assistance, help is available by calling Bruce Springthorpe at (336) 648-7218 or by emailing him at <a style="color:<?php echo $linkcolor;?>" href="mailto: bruce@resaledocpro.com">bruce@resaledocpro.com</a>.  Direct all public users to our voice mail line at (877) 278-5188 or have them email Tech Support at <a style="color:<?php echo $linkcolor;?>" href="mailto:support@resaledocpro.com">support@resaledocpro.com</a>.  Please do <u>not</u> provide the direct contact information to a public user unless specifically told it is OK to do so.</i></b>
-                </td></tr>
-<?php
-	} elseif ($ut == "Public User") { ?>
-            	<tr><td style="text-align: center"><span style="font-size: 140%"><b>Please Note!</b></span></td></tr>
-                <tr><td style="padding-right:10px">
-					<span style="font-size:120%">
-					It is <u>your</u> responsibility to ensure that you select the correct home/unit when placing your order. 
-					<b>NO</b> refunds will be made if you order for the wrong property.
-					</span>
-                </td></tr>
-<?php
-		if($_SESSION['sn_user_rel'] == "Lender") { ?>
-				<tr><td style="padding-top:5px; padding-right:10px; padding-bottom:0px; font-weight:bold; font-size:110%">
-					For Lenders...
-				</td></tr>
-                <tr><td style="padding-right:10px">The latest release of our Automated Lender Forms system 
-					makes it easier for you to find and select the correct Automated Form you need for 
-					your order. We show you a list of financial institutions where you select the correct 
-					one, then a list of the forms available for that institution.
-					We offer FannieMae/HUD forms used by institutions from around the country,
-					so please check the lists carefully <u>before</u> you upload a
-					form to be manually completed. Using one of our Automated Lender Forms gets your order delivered more quickly <i>and</i> could save you money!</td></tr>
-                <tr><td style="padding-top:3px; padding-right:10px">Links on the pages allow you to view the form you selected to be sure it's the correct one. You should do that and, if you have a newer version of a form than the one we offer, please <a style="color:<?php echo $linkcolor;?>" href="mailto:support@resaledocpro.com?subject=Newer%20Version%20of%20Lender%20Form">email it to us</a> and we'll update the one in our system.</td></tr><?php
-		} ?>
-				<tr><td style="padding-top:5px; padding-right:10px; padding-bottom:0px; font-weight:bold; font-size:110%">
-                	Your Orders Are Just a Click Away
-                </td></tr>
-                <tr><td>
-The "Your Orders" dashboard to the right summarizes your orders. By clicking there, or on "My Orders" at the left, you can see all of the orders in which you are involved, not just those that you entered.  As long as your email address was included in the order, the order will appear in your list. You can check the status of your orders there and even see all of the details.
-                </td></tr>
-                <tr><td style="padding-top:5px; padding-right:10px; font-size:80%"><b><i>
-Should you need help, call our toll-free Tech Support voice mail line and leave a message.  The number is (877) 278-5188 and we return calls from 10:00 am until 7:00 pm Eastern time, M-F.  You can also <u>
-<a style="color:<?php echo $linkcolor;?>" href="mailto:support@resaledocpro.com?subject=Need%20help%20with%20website">send an email to Tech Support</a></u>.  Be sure to include your order number, if one has been assigned, and the best time and way to reach you.</i></b>
-                </td></tr>
-    <?php
+                        if ($cam > 0) { ?>
+                            <a href="javascript: ClientSettings()" class="list-group-item list-group-item-action">Client Settings</a><?php
+                        } ?>
+                        <a href="javascript: MoveForward('products')" class="list-group-item list-group-item-action">Offered Reports</a><?php
+                    } ?>
 
-	} else { // All other "client" users.
-		if ($ut == "Manager" || $ut == "Assistant") { ?>
-                <tr><td style="padding-top:10px; font-size:150%; text-align:center">
-                	<b>Budget Season</b>
-                </td></tr>
-                <tr><td style="padding-top:5px">New budgets are being prepared! If your payment amounts are changing, you should update them here at least 30 days in advance so that the new amounts are disclosed to buyers.</td></tr>
-               	<tr><td style="padding-top:2px">Remember that, if you have edit privileges, you can use the link in the "Assessments" section on page CA Settings 3 to update the payment amounts for all of the homes in an association. You can set all payments to a fixed amount, update existing payment amounts by "x" dollars, or update them by a percentage. Contact us if you have any questions using the page.</td></tr><?php
-        } // end of manager or assistant
+                        <a href="javascript: MoveForward('lenders')" class="list-group-item list-group-item-action">Automated Lender Forms</a>
+                        <a href="javascript: Attorneys()" class="list-group-item list-group-item-action">Attorneys</a>
+                        <a href="javascript: MgmtFirms()" class="list-group-item list-group-item-action">Other Management Firms</a><?php
+                    }
+                }
+                // These 3 are for all users.
+                ?>
+                <a href="javascript: Personal()" class="list-group-item list-group-item-action">Edit Personal Settings</a>
+                <a href="javascript: ShowPrivacy()" class="list-group-item list-group-item-action">Privacy Policy</a>
+                <a href="javascript: Logout()" class="list-group-item list-group-item-action">Log Out</a>
+            </div>
+        </div>
+    </div>
 
-		if ($_SESSION['sn_can_edit'] == "Y") { ?>
-            	<tr><td class="auto-style1" style="text-align:center; padding-top:5px">
-					Check Your Dashboard!</td></tr>
+    <!-- Main Content Area -->
+    <div class="col-md-9 col-lg-10 px-md-4">
+        <!-- Top Info Row -->
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <div>
+                <h1 class="h2 text-danger"><?php echo $_SESSION['sn_user_short_name'];?></h1>
+                <?php if ($cam != 6) { ?>
+                    <span class="adiblue fs-5"><b><?php echo $cam_name_display; ?></b></span>
+                    <small class="text-muted">(Via = <?php echo $_SESSION['sn_via'];?>)</small>
+                    <input type="hidden" name="cam" id="cam" value="<?php echo $cam;?>" />
+                <?php } ?>
+            </div>
 
-                <tr><td style="padding-top:10px;margin-bottom:20px">The System Status dashboard to the right shows everything going on with your associations. If you see a red number, it means that something needs your attention.  It may be a rush order, associations with settings that need to be reviewed, or expired association documents.  Just click the item heading and you'll be taken directly to the proper place.
-               </td></tr><?php
-		} // end of can edit ?>
+            <?php if ($ut != "Public User") { ?>
+            <div id="ordersearchRow" class="input-group mb-3" style="max-width: 300px;">
+                <span class="input-group-text fw-bold adiblue">Go to Order:</span>
+                <input type="text" class="form-control" name="findord" id="findord" value=""
+                    onchange="OrderSearch()" placeholder="Order #" />
+            </div>
+            <?php } ?>
+        </div>
 
-                <tr><td style="padding-top:5px"><b>Currently, your account allows you to:</b><ul><?php
+        <div class="alert alert-warning text-center fw-bold" role="alert">
+            Important! Do not use your browser's "Back" button. Navigate <u>only</u> by using the buttons and links we provide.
+        </div>
 
-		if ($_SESSION['sn_can_enter'] == "Y") 	echo '<li>Enter new orders.</li>';
-		if ($_SESSION['sn_can_submit'] == "Y") 	echo '<li>Submit an order for approval.</li>';
-		if ($_SESSION['sn_can_approve'] == "Y") echo '<li>Approve an order for delivery.</li>';
-		if ($_SESSION['sn_can_deliver'] == "Y") echo '<li>Email a completed order to the customer.</li>';
-		if ($_SESSION['sn_can_print'] == "Y") 	echo '<li>Print hardcopy orders.</li>';
-		if ($_SESSION['sn_can_ship'] == "Y") 	echo '<li>Ship hardcopy orders.</li>';
-		if ($_SESSION['sn_can_inspect'] == "Y") echo '<li>Enter inspection results.</li>';
-		if ($_SESSION['sn_can_release'] == "Y") echo '<li>Release holds on orders.</li>';
-		if ($_SESSION['sn_can_pay'] == "Y") 	echo '<li>Accept and enter payments for orders.</li>';
-		if ($_SESSION['sn_can_docs'] == "Y") 	echo '<li>Manage, upload and delete association documents.</li>';
-		if ($_SESSION['sn_can_cancel'] == "Y") 	echo '<li>Cancel an order.</li>';
-		if ($_SESSION['sn_can_edit'] == "Y") 	echo '<li>Edit associations, homes and orders.</li>';
-		?>
-</ul>Should you find that you need to perform other functions in the system, please contact your supervisor.</td></tr>
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card mb-3 border-danger">
+                    <div class="card-body">
+                        <?php
+                        if ($admin || $ut == "Customer Service") { ?>
+                            <h4 class="card-title text-center">Welcome to Resale Doc Pro!</h4>
+                            <p class="card-text">This new resale reports program is very similar to one you've used before. We hope it meets your needs and you find it easy to use.</p>
+                            <p class="card-text"><small><b>Questions?</b> - We try to make all of our program features as self-explanatory as possible but, if you have any questions, or just need a "refresher", contact Tech Support. We can walk you through the process, and even show you how it's done using Microsoft Teams!</small></p>
+                            <p class="card-text"><small><i>If you find issues with the program or just need a little assistance, help is available by calling Bruce Springthorpe at (336) 648-7218 or by emailing him at <a href="mailto: bruce@resaledocpro.com">bruce@resaledocpro.com</a>. Direct all public users to our voice mail line at (877) 278-5188 or have them email Tech Support at <a href="mailto:support@resaledocpro.com">support@resaledocpro.com</a>. Please do <u>not</u> provide the direct contact information to a public user unless specifically told it is OK to do so.</i></small></p>
+                        <?php
+                        } elseif ($ut == "Public User") { ?>
+                            <h4 class="card-title text-center">Please Note!</h4>
+                            <p class="card-text fs-5">It is <u>your</u> responsibility to ensure that you select the correct home/unit when placing your order. <b>NO</b> refunds will be made if you order for the wrong property.</p>
 
-				<tr><td style="padding-top:5px">
-<b>We're here to make your work easier!</b> But, if you need assistance, please contact our Tech Support department at <a style="color:<?php echo $linkcolor;?>" href="mailto:support@resaledocpro.com">Tech Support Email</a>. We'll get back to you quickly.
-             	</td></tr>
-<?php
+                            <?php if($_SESSION['sn_user_rel'] == "Lender") { ?>
+                                <h5 class="mt-3">For Lenders...</h5>
+                                <p class="card-text">The latest release of our Automated Lender Forms system makes it easier for you to find and select the correct Automated Form you need for your order. We show you a list of financial institutions where you select the correct one, then a list of the forms available for that institution. We offer FannieMae/HUD forms used by institutions from around the country, so please check the lists carefully <u>before</u> you upload a form to be manually completed. Using one of our Automated Lender Forms gets your order delivered more quickly <i>and</i> could save you money!</p>
+                                <p class="card-text"><small>Links on the pages allow you to view the form you selected to be sure it's the correct one. You should do that and, if you have a newer version of a form than the one we offer, please <a href="mailto:support@resaledocpro.com?subject=Newer%20Version%20of%20Lender%20Form">email it to us</a> and we'll update the one in our system.</small></p>
+                            <?php } ?>
 
-	} // end of user type tests ?>
-            </table>
-        </td>
+                            <h5 class="mt-3">Your Orders Are Just a Click Away</h5>
+                            <p class="card-text">The "Your Orders" dashboard to the right summarizes your orders. By clicking there, or on "My Orders" at the left, you can see all of the orders in which you are involved, not just those that you entered. As long as your email address was included in the order, the order will appear in your list. You can check the status of your orders there and even see all of the details.</p>
+                            <p class="card-text"><small><i>Should you need help, call our toll-free Tech Support voice mail line and leave a message. The number is (877) 278-5188 and we return calls from 10:00 am until 7:00 pm Eastern time, M-F. You can also <u><a href="mailto:support@resaledocpro.com?subject=Need%20help%20with%20website">send an email to Tech Support</a></u>. Be sure to include your order number, if one has been assigned, and the best time and way to reach you.</i></small></p>
+                        <?php
+                        } else { // All other "client" users.
+                            if ($ut == "Manager" || $ut == "Assistant") { ?>
+                                <h4 class="card-title text-center">Budget Season</h4>
+                                <p class="card-text">New budgets are being prepared! If your payment amounts are changing, you should update them here at least 30 days in advance so that the new amounts are disclosed to buyers.</p>
+                                <p class="card-text">Remember that, if you have edit privileges, you can use the link in the "Assessments" section on page CA Settings 3 to update the payment amounts for all of the homes in an association. You can set all payments to a fixed amount, update existing payment amounts by "x" dollars, or update them by a percentage. Contact us if you have any questions using the page.</p>
+                            <?php }
 
-		<td class="card"id="dashboard">
-        	&nbsp;
-        </td>
-    </tr>
-</table>
+                            if ($_SESSION['sn_can_edit'] == "Y") { ?>
+                                <h4 class="card-title text-center">Check Your Dashboard!</h4>
+                                <p class="card-text mb-4">The System Status dashboard to the right shows everything going on with your associations. If you see a red number, it means that something needs your attention. It may be a rush order, associations with settings that need to be reviewed, or expired association documents. Just click the item heading and you'll be taken directly to the proper place.</p>
+                            <?php } ?>
+
+                            <p class="card-text"><b>Currently, your account allows you to:</b></p>
+                            <ul>
+                                <?php
+                                if ($_SESSION['sn_can_enter'] == "Y") 	echo '<li>Enter new orders.</li>';
+                                if ($_SESSION['sn_can_submit'] == "Y") 	echo '<li>Submit an order for approval.</li>';
+                                if ($_SESSION['sn_can_approve'] == "Y") echo '<li>Approve an order for delivery.</li>';
+                                if ($_SESSION['sn_can_deliver'] == "Y") echo '<li>Email a completed order to the customer.</li>';
+                                if ($_SESSION['sn_can_print'] == "Y") 	echo '<li>Print hardcopy orders.</li>';
+                                if ($_SESSION['sn_can_ship'] == "Y") 	echo '<li>Ship hardcopy orders.</li>';
+                                if ($_SESSION['sn_can_inspect'] == "Y") echo '<li>Enter inspection results.</li>';
+                                if ($_SESSION['sn_can_release'] == "Y") echo '<li>Release holds on orders.</li>';
+                                if ($_SESSION['sn_can_pay'] == "Y") 	echo '<li>Accept and enter payments for orders.</li>';
+                                if ($_SESSION['sn_can_docs'] == "Y") 	echo '<li>Manage, upload and delete association documents.</li>';
+                                if ($_SESSION['sn_can_cancel'] == "Y") 	echo '<li>Cancel an order.</li>';
+                                if ($_SESSION['sn_can_edit'] == "Y") 	echo '<li>Edit associations, homes and orders.</li>';
+                                ?>
+                            </ul>
+                            <p class="card-text">Should you find that you need to perform other functions in the system, please contact your supervisor.</p>
+                            <p class="card-text mt-3"><b>We're here to make your work easier!</b> But, if you need assistance, please contact our Tech Support department at <a href="mailto:support@resaledocpro.com">Tech Support Email</a>. We'll get back to you quickly.</p>
+                        <?php } ?>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Column -->
+            <div class="col-md-4">
+                <div class="card mb-3 shadow-sm" id="dashboard">
+                    <div class="card-header bg-danger text-white">System Status</div>
+                    <div class="card-body">
+                        Loading...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <?php session_write_close(); ?>
 
@@ -1202,8 +1066,8 @@ Should you need help, call our toll-free Tech Support voice mail line and leave 
 		if (xmlhttp.readyState==4 && xmlhttp.status==200) {
 		    txt = xmlhttp.responseText;
 		    if (txt.substring(0,4) == "JSON") {
-		    	alert(txt);
-		    	return;
+			alert(txt);
+			return;
 		    }
 			document.getElementById('dashboard').innerHTML = txt;
 		}
@@ -1215,9 +1079,11 @@ Should you need help, call our toll-free Tech Support voice mail line and leave 
 
 	var ut = "<?php echo $ut;?>";
 	if (ut == "Public User") {
-		document.getElementById('ordersearchRow').style.display = "none";
+		var srch = document.getElementById('ordersearchRow');
+		if (srch) srch.style.display = "none";
 	} else {
-		document.getElementById('findord').focus();
+		var findord = document.getElementById('findord');
+		if (findord) findord.focus();
 	}
 
 </script>

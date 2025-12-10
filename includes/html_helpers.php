@@ -602,5 +602,3 @@ function LoadStatesArray($country="USA", $filter="Select, States")
 
 	return $ary;
 }
-
-?>

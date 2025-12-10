@@ -2435,5 +2435,3 @@ function ZipExtract($infile="", $outpath="", $delfiles=false)
 		return true;
 	}
 }
-
-?>

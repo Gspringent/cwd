@@ -264,5 +264,3 @@ function SessionVerify($calledby="(unknown)")
 
 	return true;
 }
-
-?>

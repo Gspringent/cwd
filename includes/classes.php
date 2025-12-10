@@ -73,4 +73,3 @@ Class POST_Response_Object
         return $this;
     }
 }
-?>

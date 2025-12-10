@@ -29,4 +29,3 @@ function ConnectDB($dbtype="")
 		die('Could not select ' . $dbid . ' database.  Please contact Tech Support.');
 	}
 }
-?>

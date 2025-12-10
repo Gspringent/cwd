@@ -38,9 +38,9 @@ Resale Doc Pro (formerly ADI SmartSource) is a web-based application designed to
 3.  **Database Setup**:
     -   Ensure you have a MySQL database running.
     -   Import the database schema (schema file not included in root, check with administrator).
-    -   Configure the database connection in `_adiInclude.php`. Update the `ConnectDB` function with your database credentials:
+    -   Configure the database connection in `includes/db.php`. Update the `ConnectDB` function with your database credentials:
         ```php
-        // _adiInclude.php
+        // includes/db.php
         $hostname = 'localhost';
         $username = 'YOUR_DB_USER';
         $password = 'YOUR_DB_PASSWORD';
@@ -71,7 +71,8 @@ Resale Doc Pro (formerly ADI SmartSource) is a web-based application designed to
 -   `adiOrderList.php`: Order management interface.
 -   `adiBilling.php`: Billing and payment interface.
 -   `Config.php`: Configuration for external services (Authorize.Net).
--   `_adiInclude.php`: Core include file containing common functions and DB connection logic.
+-   `adiInclude.php`: Core loader file that includes all necessary modules.
+-   `includes/`: Directory containing modularized logic (`db.php`, `config.php`, `business_logic.php`, etc.).
 -   `composer.json`: PHP dependency definition.
 
 ## Legacy & Maintenance

@@ -28,5 +28,3 @@ require_once 'includes/html_helpers.php';
 require_once 'includes/business_logic.php';
 require_once 'includes/session.php';
 require_once 'includes/classes.php';
-
-?>

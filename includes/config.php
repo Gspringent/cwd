@@ -87,4 +87,3 @@ $aryEV = array(
 	"3" => "This unit has applied for an EV charging station and is awaiting approval.",
 	"4" => "This unit has been approved for an EV charging station but it is not yet installed."
 );
-?>

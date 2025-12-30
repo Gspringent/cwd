@@ -786,14 +786,14 @@ function VerifyOrderNum()
 				</td></tr>
                 <tr><td style="padding-top:5px">
                 	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
+				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Email Address" />
                 </td></tr>
                 <tr><td style="padding-top:15px">
                 	<span style="font-size: smaller"><b>Password:</b></span>
                 </td></tr>
                 <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="none"
                 	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
-                	onchange="ChangedInput()" />
+			onchange="ChangedInput()" placeholder="Password" />
                 </td></tr>
                 <tr><td style="padding-top:15px; text-align: center">
                     	<input type="button" name="cmdSubmit" id="cmdSubmit" value="Log In"

@@ -801,6 +801,7 @@ function VerifyOrderNum()
 				</td></tr>
                 <tr><td style="padding-top:5px">
                 	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
+				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Email Address" />
 				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Enter your email address" />
                 </td></tr>
                 <tr><td style="padding-top:15px">
@@ -832,6 +833,7 @@ function VerifyOrderNum()
                 </td></tr>
                 <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
                 	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
+			onchange="ChangedInput()" placeholder="Password" />
 			onchange="ChangedInput()" placeholder="Enter your password" />
 			onchange="ChangedInput()" placeholder="Enter your password" required/>
                 </td></tr>

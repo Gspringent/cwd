@@ -795,18 +795,18 @@ function VerifyOrderNum()
 		<td style="vertical-align: top">
 			<table id="leftside">
 				<tr><td>
-					<span style="font-size: smaller"><b>Email Address:</b></span>
+					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
 				</td></tr>
                 <tr><td style="padding-top:5px">
-                	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
+			<input type="text" size="40" name="uname" id="uname" autocomplete="username"
                 		value="<?php echo $uname;?>" onchange="ChangedInput()" />
                 </td></tr>
                 <tr><td style="padding-top:15px">
-                	<span style="font-size: smaller"><b>Password:</b></span>
+			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
                 </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="none"
+                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
                 	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
-                	onchange="ChangedInput()" />
+			onchange="ChangedInput()" placeholder="Enter your password" required/>
                 </td></tr>
                 <tr><td style="padding-top:15px; text-align: center">
 						<button type="submit" name="action" value="login" id="cmdSubmit">Log In</button>

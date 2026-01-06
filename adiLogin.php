@@ -876,6 +876,8 @@ function VerifyOrderNum()
 					value="<?php echo $ord_number;?>" onchange="VerifyOrderNum()"
 					placeholder="e.g. CWD_123456" />
         			&emsp;
+				<input type="button" name="PayBtn" id="PayBtn" value="Pay" disabled title="Please enter an order number to pay"
+        				onclick="SubmitIt('pay')" />
 				<button type="submit" name="action" value="pay" id="PayBtn">Pay</button>
 					<p></p></div>
         		</td></tr>

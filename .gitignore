@@ -1,1 +1,4 @@
-*.log
+composer.phar
+php_server.log
+vendor/
+.DS_Store

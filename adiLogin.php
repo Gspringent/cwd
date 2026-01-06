@@ -796,6 +796,7 @@ function VerifyOrderNum()
 			<table id="leftside">
 				<tr><td>
 					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
+					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
 				</td></tr>
                 <tr><td style="padding-top:5px">
                 	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
@@ -822,6 +823,7 @@ function VerifyOrderNum()
                 		value="<?php echo $uname;?>" onchange="ChangedInput()" />
                 </td></tr>
                 <tr><td style="padding-top:15px">
+			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
 			<label for="pwd"><span style="font-size: smaller"><b>Password:</b></span></label>
 			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
 			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>

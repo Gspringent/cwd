@@ -793,7 +793,7 @@ function VerifyOrderNum()
                 </td></tr>
                 <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
                 	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
-                	onchange="ChangedInput()" />
+			onchange="ChangedInput()" placeholder="Enter your password" required/>
                 </td></tr>
                 <tr><td style="padding-top:15px; text-align: center">
                     	<input type="button" name="cmdSubmit" id="cmdSubmit" value="Log In"

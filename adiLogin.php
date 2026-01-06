@@ -70,8 +70,20 @@ catch (exception $e) {
 // If Pay button was clicked and ord_id > -1, set session vars and go to adiPaymentTerms
 // Note that cookie 'test' is set at end of PHP.
 if ($action == 'pay') {
+	// If JS is disabled, ord_id won't be set. We get it from ord_number.
+	if ($ord_id == -1 && !empty($ord_number)) {
+		$safe_ord_number = mysqli_real_escape_string($conn, $ord_number);
+		$sql_find = "SELECT ord_id FROM orders WHERE ord_number = '$safe_ord_number'";
+		$qry_find = mysqli_query($conn, $sql_find);
+		if ($qry_find && mysqli_num_rows($qry_find) > 0) {
+			$row_find = mysqli_fetch_assoc($qry_find);
+			$ord_id = $row_find['ord_id'];
+			mysqli_free_result($qry_find);
+		}
+	}
+
 	if (strlen($ord_id) == 0 || $ord_id == -1) {
-		$msg = "Please enter an order number.";
+		$msg = "Please enter a valid order number.";
 	} else {
 		if (strlen($ord_number) == 12) {
 			$orig_ord = $ord_number;
@@ -770,9 +782,10 @@ function VerifyOrderNum()
 
 
 <noscript>
-	<p style="color:red; font-weight:bold; font-size:110%; margin-bottom:10px">
-	We have detected that JavaScript is not enabled in your browser. You<br>
-	must enable it to use our website.</p>
+    <p style="color:red; font-weight:bold; font-size:110%; margin-bottom:10px">
+    We have detected that JavaScript is not enabled in your browser.
+    Our site is designed to work without it, but for the best experience, we recommend enabling it.
+    </p>
 </noscript>
 
 <div id="mypage">
@@ -783,21 +796,22 @@ function VerifyOrderNum()
 			<table id="leftside">
 				<tr><td>
 					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
+					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
 				</td></tr>
                 <tr><td style="padding-top:5px">
-                	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
+			<input type="text" size="40" name="uname" id="uname" autocomplete="username"
                 		value="<?php echo $uname;?>" onchange="ChangedInput()" />
                 </td></tr>
                 <tr><td style="padding-top:15px">
 			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
+			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
                 </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="none"
+                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
                 	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
-                	onchange="ChangedInput()" />
+			onchange="ChangedInput()" placeholder="Enter your password" required/>
                 </td></tr>
                 <tr><td style="padding-top:15px; text-align: center">
-                    	<input type="button" name="cmdSubmit" id="cmdSubmit" value="Log In"
-                    		onclick="SubmitIt('login')" />
+						<button type="submit" name="action" value="login" id="cmdSubmit">Log In</button>
                 </td></tr>			            
                 <tr><td style="padding-top:15px; line-height:95%; height: 40px; text-align: center">
                 	<span style="font-size: smaller">
@@ -836,10 +850,10 @@ function VerifyOrderNum()
         		<tr><td style="padding-top:10px">
         			<input type="text" name="ord_number" id="ord_number" 
         				style="font-weight:bold" size="12"
-        				value="<?php echo $ord_number;?>" onchange="VerifyOrderNum()" />
+					value="<?php echo $ord_number;?>" onchange="VerifyOrderNum()"
+					placeholder="e.g. CWD_123456" />
         			&emsp;
-        			<input type="button" name="PayBtn" id="PayBtn" value="Pay" disabled 
-        				onclick="SubmitIt('pay')" />
+				<button type="submit" name="action" value="pay" id="PayBtn">Pay</button>
 					<p></p></div>
         		</td></tr>
         	</table>

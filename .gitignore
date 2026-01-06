@@ -23,3 +23,7 @@ phplog
 .env
 .env.local
 .env.*.local
+composer.phar
+php_server.log
+vendor/
+.DS_Store

@@ -24,6 +24,6 @@ phplog
 .env.local
 .env.*.local
 composer.phar
-php_server.log
 vendor/
 .DS_Store
+php_server.log

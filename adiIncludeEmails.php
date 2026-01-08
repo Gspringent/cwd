@@ -1,9 +1,6 @@
 <?php
 require_once("adiInclude.php"); // RAY
-require_once 'swiftmailer-5.x/lib/swift_required.php';
-require 'D:/wwwroot/composer/vendor/phpmailer/phpmailer/src/Exception.php';
-require 'D:/wwwroot/composer/vendor/PHPMailer/phpmailer/src/PHPMailer.php';
-require 'D:/wwwroot/composer/vendor/PHPMailer/phpmailer/src/SMTP.php';
+require_once 'vendor/autoload.php';
 
 //Import PHPMailer classes into the global namespace
 //These must be at the top of your script, not inside a function
@@ -12,7 +9,6 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 //Load Composer's autoloader
-require 'D:/wwwroot/composer/vendor/autoload.php';
 
 /*
 	When testing, this is a form.  Session is started in this case.

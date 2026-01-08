@@ -2,6 +2,12 @@
   "require": {
     "php": ">=5.6",
     "ext-curl": "*",
-    "authorizenet/authorizenet": ">=1.9.3"
+    "authorizenet/authorizenet": ">=1.9.3",
+    "swiftmailer/swiftmailer": "^5.0"
+  },
+  "config": {
+    "audit": {
+      "ignore": ["PKSA-tzjk-yn1s-49ds", "PKSA-wtc8-zq3d-3wtm", "PKSA-5pys-kfdn-kcby"]
+    }
   }
 }

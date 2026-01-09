@@ -4,6 +4,7 @@
 # Log files
 *.log
 phplog
+php_server.log
 
 # Temporary files
 /tmp/
@@ -24,6 +25,5 @@ phplog
 .env.local
 .env.*.local
 composer.phar
-php_server.log
 vendor/
 .DS_Store

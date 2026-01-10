@@ -4,6 +4,7 @@
 # Log files
 *.log
 phplog
+dhtmlxGrid.log
 
 # Temporary files
 /tmp/
@@ -24,6 +25,4 @@ phplog
 .env.local
 .env.*.local
 composer.phar
-php_server.log
-vendor/
 .DS_Store

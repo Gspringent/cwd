@@ -23,3 +23,8 @@ This journal is for CRITICAL UX/accessibility learnings only.
 2.  Note the environmental blocker.
 3.  Proceed with submitting only my scoped change, and explicitly mention that local verification was not possible due to the unrelated issue.
 4.  NEVER commit dependency changes, environment fixes, or log files as part of a UX task.
+## 2024-07-26 - Severe HTML Duplication from Malformed Merge Conflicts
+
+**Learning:** The codebase contains severe HTML duplication and malformed tags, likely resulting from a previous, incorrect resolution of a merge conflict. In `adiLogin.php`, this manifested as multiple `<label>` and `<input>` tags for the same fields, making the UI unusable. This is a critical issue to watch out for in a legacy codebase with multiple developers.
+
+**Action:** Before applying any UX or accessibility fixes, I will first inspect the target file for signs of malformed HTML or merge remnants. Correcting this foundational HTML structure is a prerequisite for any further UI improvements.

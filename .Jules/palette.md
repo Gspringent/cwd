@@ -1,25 +1,5 @@
-## 2024-05-16 - Initial Discovery: Missing Form Labels
+## 2024-05-16 - Legacy Codebases and HTML Integrity
 
-**Learning:** The application's login form (`adiLogin.php`) uses `<span>` tags instead of `<label>` tags for input fields. This is a significant accessibility issue, making it difficult for screen reader users to understand the purpose of the inputs. Given the age of the codebase, it's highly likely that this pattern is repeated across other forms in the application.
+**Learning:** I've discovered that this legacy PHP codebase is prone to severe HTML duplication and malformed tags, likely stemming from incorrectly resolved merge conflicts in the past. This creates significant accessibility issues, particularly for screen reader users, as form elements become ambiguous and difficult to navigate. A prime example was found in `adiLogin.php`, where multiple `<label>` tags were associated with a single `<input>`, and `<input>` tags themselves were duplicated with conflicting attributes.
 
-**Action:** When encountering forms in this application, I will proactively check for and correct missing or improper labels to improve accessibility. This is a high-impact, low-risk improvement that aligns perfectly with my mission.
-# Palette's UX Journal
-
-This journal is for critical UX/accessibility learnings only.
-
-## YYYY-MM-DD - [Title]
-**Learning:** [UX/a11y insight]
-**Action:** [How to apply next time]
-# Palette's Journal
-
-This journal is for CRITICAL UX/accessibility learnings only.
-
-## 2024-07-25 - Stay Focused, Palette!
-
-**Learning:** When implementing a small UX fix, it's easy to get derailed by unrelated environment or dependency issues. Attempting to solve these problems can lead to out-of-scope changes, regressions, and violations of core instructions. The primary mission must always be the focused, minimal-impact UX improvement.
-
-**Action:** If a local verification environment is broken due to issues outside my direct changes, I will:
-1.  Double-check that my own code is correct and adheres to the mission.
-2.  Note the environmental blocker.
-3.  Proceed with submitting only my scoped change, and explicitly mention that local verification was not possible due to the unrelated issue.
-4.  NEVER commit dependency changes, environment fixes, or log files as part of a UX task.
+**Action:** When encountering similar UI issues in the future, I will make it a priority to inspect the raw HTML for structural integrity. Correcting these foundational issues is a high-impact, low-effort accessibility improvement that must be addressed before any other UX enhancements are layered on top.

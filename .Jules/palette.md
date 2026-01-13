@@ -23,3 +23,9 @@ This journal is for CRITICAL UX/accessibility learnings only.
 2.  Note the environmental blocker.
 3.  Proceed with submitting only my scoped change, and explicitly mention that local verification was not possible due to the unrelated issue.
 4.  NEVER commit dependency changes, environment fixes, or log files as part of a UX task.
+
+## 2024-07-26 - Correcting Malformed HTML from Bad Merges
+
+**Learning:** The codebase suffers from severe HTML duplication, likely caused by incorrect resolutions of Git merge conflicts. In `adiLogin.php`, I found multiple `<label>` tags for the same input, creating a confusing experience for assistive technologies. This indicates a recurring issue with the development workflow that negatively impacts accessibility.
+
+**Action:** When I find malformed HTML, I will correct it by removing the duplicated tags and ensuring the code is clean and accessible. I will also be mindful of the possibility of similar issues in other files.

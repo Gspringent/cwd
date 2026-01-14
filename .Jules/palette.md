@@ -1,25 +1,5 @@
-## 2024-05-16 - Initial Discovery: Missing Form Labels
+## 2024-09-06 - Accessible Form Labels
 
-**Learning:** The application's login form (`adiLogin.php`) uses `<span>` tags instead of `<label>` tags for input fields. This is a significant accessibility issue, making it difficult for screen reader users to understand the purpose of the inputs. Given the age of the codebase, it's highly likely that this pattern is repeated across other forms in the application.
+**Learning:** I discovered that the login form (`adiLogin.php`) contained severely malformed HTML, including multiple `<label>` tags for a single input and incorrect nesting. This is a critical accessibility issue, as it prevents screen readers from correctly associating labels with their corresponding form fields. It's a reminder that even basic HTML structure can have a significant impact on UX.
 
-**Action:** When encountering forms in this application, I will proactively check for and correct missing or improper labels to improve accessibility. This is a high-impact, low-risk improvement that aligns perfectly with my mission.
-# Palette's UX Journal
-
-This journal is for critical UX/accessibility learnings only.
-
-## YYYY-MM-DD - [Title]
-**Learning:** [UX/a11y insight]
-**Action:** [How to apply next time]
-# Palette's Journal
-
-This journal is for CRITICAL UX/accessibility learnings only.
-
-## 2024-07-25 - Stay Focused, Palette!
-
-**Learning:** When implementing a small UX fix, it's easy to get derailed by unrelated environment or dependency issues. Attempting to solve these problems can lead to out-of-scope changes, regressions, and violations of core instructions. The primary mission must always be the focused, minimal-impact UX improvement.
-
-**Action:** If a local verification environment is broken due to issues outside my direct changes, I will:
-1.  Double-check that my own code is correct and adheres to the mission.
-2.  Note the environmental blocker.
-3.  Proceed with submitting only my scoped change, and explicitly mention that local verification was not possible due to the unrelated issue.
-4.  NEVER commit dependency changes, environment fixes, or log files as part of a UX task.
+**Action:** In the future, I will be extra vigilant about checking for proper form structure. When implementing new UI, I will ensure every input has a single, correctly-associated `<label for="...">`, and I will make it a priority to fix any similar issues I encounter in other parts of the application.

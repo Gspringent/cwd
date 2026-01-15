@@ -796,52 +796,22 @@ function VerifyOrderNum()
 			<table id="leftside">
 				<tr><td>
 					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-				</td></tr>
-                <tr><td style="padding-top:5px">
-                	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
-				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Email Address" />
-				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Enter your email address" />
-                </td></tr>
-                <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
 				</td></tr>
                 <tr><td style="padding-top:5px">
 			<input type="text" size="40" name="uname" id="uname" autocomplete="email"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
+						value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Enter your email address" />
                 </td></tr>
                 <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
+					<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
                 </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
-					<label for="uname"><span style="font-size: smaller"><b>Email Address:</b></span></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-				</td></tr>
                 <tr><td style="padding-top:5px">
-			<input type="text" size="40" name="uname" id="uname" autocomplete="username"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
-                </td></tr>
-                <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd"><span style="font-size: smaller"><b>Password:</b></span></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-                </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
+					<input type="password" size="20" autocomplete="current-password"
                 	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
-			onchange="ChangedInput()" placeholder="Password" />
-			onchange="ChangedInput()" placeholder="Enter your password" />
-			onchange="ChangedInput()" placeholder="Enter your password" required/>
+					onchange="ChangedInput()" placeholder="Enter your password" required/>
                 </td></tr>
                 <tr><td style="padding-top:15px; text-align: center">
 						<button type="submit" name="action" value="login" id="cmdSubmit">Log In</button>
-                </td></tr>			            
+                </td></tr>
                 <tr><td style="padding-top:15px; line-height:95%; height: 40px; text-align: center">
                 	<span style="font-size: smaller">
                 		<b>Forgotten your password?</b>

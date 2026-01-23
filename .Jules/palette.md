@@ -23,3 +23,9 @@ This journal is for CRITICAL UX/accessibility learnings only.
 2.  Note the environmental blocker.
 3.  Proceed with submitting only my scoped change, and explicitly mention that local verification was not possible due to the unrelated issue.
 4.  NEVER commit dependency changes, environment fixes, or log files as part of a UX task.
+
+## 2024-07-26 - Widespread HTML Corruption from Merges
+
+**Learning:** The codebase suffers from severe HTML corruption, as seen in `adiLogin.php`. Files contain duplicated, malformed, and jumbled tags, most likely caused by incorrectly resolved merge conflicts. This goes beyond simple accessibility issues and points to a systemic problem with how the code has been maintained. It breaks a screen reader and also makes the code unmaintainable.
+
+**Action:** When working on any file, I must first inspect it for signs of this type of corruption. If found, I will need to correct the HTML structure as a prerequisite to any other UX or accessibility enhancement. This cleanup is within my scope as it's impossible to build good UX on a broken foundation.

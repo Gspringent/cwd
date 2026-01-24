@@ -4,21 +4,17 @@
 # Log files
 *.log
 phplog
-
 # Temporary files
 /tmp/
 /cache/
 *~
 *.swp
-
 # Build artifacts
 /dist/
 /build/
-
 # IDE files
 .idea/
 .vscode/
-
 # Environment files
 .env
 .env.local

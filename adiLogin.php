@@ -796,68 +796,38 @@ function VerifyOrderNum()
 			<table id="leftside">
 				<tr><td>
 					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-				</td></tr>
-                <tr><td style="padding-top:5px">
-                	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
-				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Email Address" />
-				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Enter your email address" />
-                </td></tr>
-                <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
 				</td></tr>
                 <tr><td style="padding-top:5px">
 			<input type="text" size="40" name="uname" id="uname" autocomplete="email"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
+						value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Enter your email address" required />
                 </td></tr>
                 <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
+					<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
                 </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
-					<label for="uname"><span style="font-size: smaller"><b>Email Address:</b></span></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-				</td></tr>
                 <tr><td style="padding-top:5px">
-			<input type="text" size="40" name="uname" id="uname" autocomplete="username"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
-                </td></tr>
-                <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd"><span style="font-size: smaller"><b>Password:</b></span></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-                </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
-                	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
-			onchange="ChangedInput()" placeholder="Password" />
-			onchange="ChangedInput()" placeholder="Enter your password" />
-			onchange="ChangedInput()" placeholder="Enter your password" required/>
+					<input type="password" size="20" autocomplete="current-password"
+				maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
+						onchange="ChangedInput()" placeholder="Enter your password" required/>
                 </td></tr>
                 <tr><td style="padding-top:15px; text-align: center">
-						<button type="submit" name="action" value="login" id="cmdSubmit">Log In</button>
-                </td></tr>			            
+					<button type="submit" name="action" value="login" id="cmdSubmit">Log In</button>
+                </td></tr>
                 <tr><td style="padding-top:15px; line-height:95%; height: 40px; text-align: center">
-                	<span style="font-size: smaller">
-                		<b>Forgotten your password?</b>
-                		<br>Enter your email address above and click
-                		<a href="javascript: SendPwd()">here</a>.
-                	</span>
+			<span style="font-size: smaller">
+				<b>Forgotten your password?</b>
+				<br>Enter your email address above and click
+				<a href="javascript: SendPwd()">here</a>.
+			</span>
                 </td></tr>
 
 				<tr><td style="line-height:95%; height: 40px; text-align: center">
-                	<span style="font-size: smaller"><b>Not a registered user?</b><br>
-                	Click <a href="javascript: SubmitIt('register')">here</a> to sign up!</span>
+			<span style="font-size: smaller"><b>Not a registered user?</b><br>
+			Click <a href="javascript: SubmitIt('register')">here</a> to sign up!</span>
                 </td></tr>
 
                 <tr><td style="line-height:95%; height: 40px; text-align: center; font-size: smaller">
-                    	<b>Account Disabled?</b><br>
-                    	Enter your email above, then click <a id="activateLink" href="mailto: support@resaledocpro.com?subject=Deactivated Account&body=Please re-activate the account for the following email address: ">here</a>.
+			<b>Account Disabled?</b><br>
+			Enter your email above, then click <a id="activateLink" href="mailto: support@resaledocpro.com?subject=Deactivated Account&body=Please re-activate the account for the following email address: ">here</a>.
                 </td></tr>
                 <tr><td style="height: 30px; font-size: 120%; font-weight:bold; text-align: center"><span style="font-size: smaller">
                         <a href="javascript: ShowPrivacy()">Privacy Policy</a></span>

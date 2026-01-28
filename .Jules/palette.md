@@ -23,3 +23,9 @@ This journal is for CRITICAL UX/accessibility learnings only.
 2.  Note the environmental blocker.
 3.  Proceed with submitting only my scoped change, and explicitly mention that local verification was not possible due to the unrelated issue.
 4.  NEVER commit dependency changes, environment fixes, or log files as part of a UX task.
+
+## 2024-07-26 - Semantic HTML in Legacy Code
+
+**Learning:** I've encountered and fixed a recurring anti-pattern in the codebase: using `<span>` tags instead of `<label>` for form inputs. This severely impacts accessibility. Additionally, I've found and corrected invalid `autocomplete` attributes, which is another common issue in older HTML.
+
+**Action:** I will continue to be vigilant for these specific issues in legacy forms. Fixing them is a quick and effective way to improve the user experience, especially for users of assistive technologies.

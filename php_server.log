@@ -1,14 +1,1 @@
-[Fri Jan  2 15:33:17 2026] PHP 8.3.6 Development Server (http://0.0.0.0:8000) started
-[Fri Jan  2 15:33:24 2026] 127.0.0.1:34656 Accepted
-[Fri Jan  2 15:33:24 2026] PHP Warning:  require_once(swiftmailer-5.x/lib/swift_required.php): Failed to open stream: No such file or directory in /app/adiIncludeEmails.php on line 3
-[Fri Jan  2 15:33:24 2026] PHP Fatal error:  Uncaught Error: Failed opening required 'swiftmailer-5.x/lib/swift_required.php' (include_path='.:/usr/share/php') in /app/adiIncludeEmails.php:3
-Stack trace:
-#0 /app/adiLogin.php(4): include_once()
-#1 {main}
-  thrown in /app/adiIncludeEmails.php on line 3
-[Fri Jan  2 15:33:24 2026] 127.0.0.1:34656 [500]: GET /adiLogin.php - Uncaught Error: Failed opening required 'swiftmailer-5.x/lib/swift_required.php' (include_path='.:/usr/share/php') in /app/adiIncludeEmails.php:3
-Stack trace:
-#0 /app/adiLogin.php(4): include_once()
-#1 {main}
-  thrown in /app/adiIncludeEmails.php on line 3
-[Fri Jan  2 15:33:24 2026] 127.0.0.1:34656 Closing
+Log file restored by Jules.

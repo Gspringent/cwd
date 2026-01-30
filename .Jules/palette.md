@@ -23,3 +23,9 @@ This journal is for CRITICAL UX/accessibility learnings only.
 2.  Note the environmental blocker.
 3.  Proceed with submitting only my scoped change, and explicitly mention that local verification was not possible due to the unrelated issue.
 4.  NEVER commit dependency changes, environment fixes, or log files as part of a UX task.
+
+## 2026-01-30 - Cleaning up legacy HTML mess
+
+**Learning:** Legacy PHP codebases can contain extreme HTML duplication and malformed tags due to historical bad merges. Simply fixing one attribute (like autocomplete) might not be enough if the surrounding structure is broken. A micro-UX win can involve cleaning up a critical component like a login form to improve both accessibility and maintainability.
+
+**Action:** When encountering heavily duplicated or malformed HTML in key pages, prioritize a clean rewrite of the component over piecemeal fixes, while ensuring all existing PHP logic and JavaScript hooks are preserved.

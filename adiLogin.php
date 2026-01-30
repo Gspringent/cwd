@@ -543,7 +543,6 @@ mysqli_close($conn);
 
 <script type="text/javascript" src="adiInclude.js?random=<?php echo rand();?>"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Quicksand">
-<link href=???https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css??? rel=???stylesheet??? integrity=???sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU??? crossorigin=???anonymous???>
 <script type="text/javascript">
 
 var actn = "<?php echo $action;?>";
@@ -796,51 +795,22 @@ function VerifyOrderNum()
 			<table id="leftside">
 				<tr><td>
 					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
 				</td></tr>
                 <tr><td style="padding-top:5px">
-                	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
-				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Email Address" />
-				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Enter your email address" />
+			<input type="email" size="40" name="uname" id="uname" autocomplete="email"
+						value="<?php echo $uname;?>" onchange="ChangedInput()"
+						placeholder="Enter your email address" required />
                 </td></tr>
                 <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
+					<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
 				</td></tr>
                 <tr><td style="padding-top:5px">
-			<input type="text" size="40" name="uname" id="uname" autocomplete="email"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
-                </td></tr>
-                <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-                </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
-					<label for="uname"><span style="font-size: smaller"><b>Email Address:</b></span></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-				</td></tr>
-                <tr><td style="padding-top:5px">
-			<input type="text" size="40" name="uname" id="uname" autocomplete="username"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
-                </td></tr>
-                <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd"><span style="font-size: smaller"><b>Password:</b></span></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-                </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
-                	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
-			onchange="ChangedInput()" placeholder="Password" />
-			onchange="ChangedInput()" placeholder="Enter your password" />
-			onchange="ChangedInput()" placeholder="Enter your password" required/>
+					<input type="password" size="20" name="pwd" id="pwd" autocomplete="current-password"
+				maxlength="16" value="<?php echo $pwd;?>" onchange="ChangedInput()"
+						placeholder="Enter your password" required />
                 </td></tr>
                 <tr><td style="padding-top:15px; text-align: center">
-						<button type="submit" name="action" value="login" id="cmdSubmit">Log In</button>
+						<button type="submit" name="action" value="login" class="btn btn-outline-danger" id="cmdSubmit">Log In</button>
                 </td></tr>			            
                 <tr><td style="padding-top:15px; line-height:95%; height: 40px; text-align: center">
                 	<span style="font-size: smaller">
@@ -882,9 +852,7 @@ function VerifyOrderNum()
 					value="<?php echo $ord_number;?>" onchange="VerifyOrderNum()"
 					placeholder="e.g. CWD_123456" />
         			&emsp;
-				<input type="button" name="PayBtn" id="PayBtn" value="Pay" disabled title="Please enter an order number to pay"
-        				onclick="SubmitIt('pay')" />
-				<button type="submit" name="action" value="pay" id="PayBtn">Pay</button>
+				<button type="submit" name="action" value="pay" class="btn btn-outline-danger" id="PayBtn" disabled title="Please enter an order number to pay">Pay</button>
 					<p></p></div>
         		</td></tr>
         	</table>
@@ -932,7 +900,6 @@ function VerifyOrderNum()
 
 </form>
 </div>
-<script src=???https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js??? integrity=???sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ??? crossorigin=???anonymous???></script>
  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </div>
 </body>

@@ -795,49 +795,18 @@ function VerifyOrderNum()
 		<td style="vertical-align: top">
 			<table id="leftside">
 				<tr><td>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
+					<label for="uname" style="font-size: smaller"><b>Email Address <span class="text-danger">*</span></b></label>
 				</td></tr>
                 <tr><td style="padding-top:5px">
-                	<input type="text" size="40" name="uname" id="uname" autocomplete="none"
-				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Email Address" />
-				value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Enter your email address" />
+			<input type="text" size="40" name="uname" id="uname" autocomplete="email" required
+						value="<?php echo $uname;?>" onchange="ChangedInput()" placeholder="Enter your email address" />
                 </td></tr>
                 <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-				</td></tr>
+					<label for="pwd" style="font-size: smaller"><b>Password <span class="text-danger">*</span></b></label>
+                </td></tr>
                 <tr><td style="padding-top:5px">
-			<input type="text" size="40" name="uname" id="uname" autocomplete="email"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
-                </td></tr>
-                <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-                </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
-					<label for="uname"><span style="font-size: smaller"><b>Email Address:</b></span></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-					<label for="uname" style="font-size: smaller"><b>Email Address:</b></label>
-				</td></tr>
-                <tr><td style="padding-top:5px">
-			<input type="text" size="40" name="uname" id="uname" autocomplete="username"
-                		value="<?php echo $uname;?>" onchange="ChangedInput()" />
-                </td></tr>
-                <tr><td style="padding-top:15px">
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd"><span style="font-size: smaller"><b>Password:</b></span></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-			<label for="pwd" style="font-size: smaller"><b>Password:</b></label>
-                </td></tr>
-                <tr><td style="padding-top:5px"><input type="password" size="20" autocomplete="current-password"
-                	maxlength="16" name="pwd" id="pwd" value="<?php echo $pwd;?>"
-			onchange="ChangedInput()" placeholder="Password" />
-			onchange="ChangedInput()" placeholder="Enter your password" />
-			onchange="ChangedInput()" placeholder="Enter your password" required/>
+					<input type="password" size="20" maxlength="16" name="pwd" id="pwd" autocomplete="current-password" required
+						value="<?php echo $pwd;?>" onchange="ChangedInput()" placeholder="Enter your password" />
                 </td></tr>
                 <tr><td style="padding-top:15px; text-align: center">
 						<button type="submit" name="action" value="login" id="cmdSubmit">Log In</button>
@@ -845,19 +814,19 @@ function VerifyOrderNum()
                 <tr><td style="padding-top:15px; line-height:95%; height: 40px; text-align: center">
                 	<span style="font-size: smaller">
                 		<b>Forgotten your password?</b>
-                		<br>Enter your email address above and click
-                		<a href="javascript: SendPwd()">here</a>.
+				<br>Enter your email address above and
+				<a href="javascript: SendPwd()">Request Password</a>.
                 	</span>
                 </td></tr>
 
 				<tr><td style="line-height:95%; height: 40px; text-align: center">
                 	<span style="font-size: smaller"><b>Not a registered user?</b><br>
-                	Click <a href="javascript: SubmitIt('register')">here</a> to sign up!</span>
+			<a href="javascript: SubmitIt('register')">Sign up now!</a></span>
                 </td></tr>
 
                 <tr><td style="line-height:95%; height: 40px; text-align: center; font-size: smaller">
                     	<b>Account Disabled?</b><br>
-                    	Enter your email above, then click <a id="activateLink" href="mailto: support@resaledocpro.com?subject=Deactivated Account&body=Please re-activate the account for the following email address: ">here</a>.
+			Enter your email above, then <a id="activateLink" href="mailto: support@resaledocpro.com?subject=Deactivated Account&body=Please re-activate the account for the following email address: ">Request Activation</a>.
                 </td></tr>
                 <tr><td style="height: 30px; font-size: 120%; font-weight:bold; text-align: center"><span style="font-size: smaller">
                         <a href="javascript: ShowPrivacy()">Privacy Policy</a></span>
@@ -868,26 +837,21 @@ function VerifyOrderNum()
 		<!-- Right side -->	  
 		    
         <td style="vertical-align:top; padding-left:50px">
-        	<table id="rightside" class="card text-center">
-        		<tr><td class="adiblue" style="font-size:125%">
-        				<div class="card-header"><b>Just need to pay for an order?</b></div>
-        		</td></tr>
-        		<tr><td class="adiblue" style="padding-top:5px">
-        			<div class="card-body">There's no need to register or log in. Enter the order number<br>
-        			in the box below and click the "Pay" button.
-        		</td></tr>
-        		<tr><td style="padding-top:10px">
-        			<input type="text" name="ord_number" id="ord_number" 
-        				style="font-weight:bold" size="12"
-					value="<?php echo $ord_number;?>" onchange="VerifyOrderNum()"
-					placeholder="e.g. CWD_123456" />
-        			&emsp;
-				<input type="button" name="PayBtn" id="PayBtn" value="Pay" disabled title="Please enter an order number to pay"
-        				onclick="SubmitIt('pay')" />
-				<button type="submit" name="action" value="pay" id="PayBtn">Pay</button>
-					<p></p></div>
-        		</td></tr>
-        	</table>
+		<div id="rightside" class="card text-center">
+				<div class="card-header adiblue" style="font-size:125%"><b>Just need to pay for an order?</b></div>
+				<div class="card-body adiblue">
+					<p>There's no need to register or log in. Enter the order number in the box below and click the "Pay" button.</p>
+					<div style="padding-top:10px">
+						<label for="ord_number" class="visually-hidden">Order Number</label>
+						<input type="text" name="ord_number" id="ord_number"
+							style="font-weight:bold" size="12"
+							value="<?php echo $ord_number;?>" onchange="VerifyOrderNum()"
+							placeholder="e.g. CWD_123456" />
+						&emsp;
+						<button type="submit" name="action" value="pay" id="PayBtn" disabled title="Please enter an order number to pay">Pay</button>
+					</div>
+				</div>
+		</div>
         </td><!-- End of right side -->
 	</tr>
 </table>

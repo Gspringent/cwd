@@ -276,22 +276,22 @@ function ConfirmFocus()
         <td>
 			<table style="text-align: center; border-style: none; border-spacing: 0px; padding: 0px">
                 <tr>
-                    <td style="width:50%; text-align:right; padding-right:10px"><b>New Password:</b></td>
+                    <td style="width:50%; text-align:right; padding-right:10px"><label for="pwd1"><b>New Password:</b></label></td>
                     <td style="width:50%; text-align: left">
-                        <input type="text" size="16" name="pwd1" id="pwd1" onchange="ChangedPwd()"/>
+                        <input type="password" size="16" name="pwd1" id="pwd1" onchange="ChangedPwd()" autocomplete="new-password"/>
                     </td>
                 </tr>
                 <tr>
-                    <td style="text-align: right; padding-right:10px"><b>Confirm:</b></td>
+                    <td style="text-align: right; padding-right:10px"><label for="pwd2"><b>Confirm Password:</b></label></td>
                     <td style="text-align:left">
-                        <input type="text" size="16" name="pwd2" id="pwd2" 
-                        	onchange="ConfirmChange()" onfocus="ConfirmFocus()"/>
+                        <input type="password" size="16" name="pwd2" id="pwd2"
+				onchange="ConfirmChange()" onfocus="ConfirmFocus()" autocomplete="new-password"/>
                     </td>
                 </tr>
                 <tr>
                     <td colspan="2" style="text-align: center; padding-top:20px">
                         <input type="checkbox" name="noemail" id="noemail"<?php if ($noemail == "Y") echo ' checked';?> />
-                        Do <u><b>not</b></u> send me an email with my new password.
+                        <label for="noemail">Do <u><b>not</b></u> send me an email with my new password.</label>
                     </td>
                 </tr>
                 <tr>

@@ -23,3 +23,7 @@ This journal is for CRITICAL UX/accessibility learnings only.
 2.  Note the environmental blocker.
 3.  Proceed with submitting only my scoped change, and explicitly mention that local verification was not possible due to the unrelated issue.
 4.  NEVER commit dependency changes, environment fixes, or log files as part of a UX task.
+
+## 2026-02-03 - Severe Form Corruption and Duplication
+**Learning:** Found extreme duplication and malformed HTML in critical forms like `adiLogin.php`, likely due to past merge conflicts. This not only causes accessibility issues but also creates a confusing and broken UI for all users.
+**Action:** When working on legacy forms, perform a thorough cleanup of duplicated or malformed tags before applying micro-UX improvements. Standardize link text and use semantic button elements to ensure consistency and accessibility.

@@ -23,3 +23,9 @@ This journal is for CRITICAL UX/accessibility learnings only.
 2.  Note the environmental blocker.
 3.  Proceed with submitting only my scoped change, and explicitly mention that local verification was not possible due to the unrelated issue.
 4.  NEVER commit dependency changes, environment fixes, or log files as part of a UX task.
+
+## 2026-02-04 - Cleaning Up Merge-Induced HTML Mangling
+
+**Learning:** Legacy PHP codebases can suffer from severe HTML corruption due to incorrect merge conflict resolutions, resulting in duplicated tags, redundant form fields, and malformed attributes (e.g., '???' instead of quotes). This not only breaks the visual UI but also creates a nightmare for accessibility and password managers.
+
+**Action:** When working on a form, look for duplicated labels and inputs. Consolidate them into a single, semantic field with proper 'autocomplete' and 'required' attributes. Always check for malformed CDN links that might prevent styles from loading.

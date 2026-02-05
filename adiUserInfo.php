@@ -2007,13 +2007,13 @@ li {
 
 	<tr>
         <td colspan="2">&nbsp;</td>
-        <td style="font-size:smaller">*First</td>
-        <td style="font-size:smaller">&nbsp;Middle</td>
-        <td style="font-size:smaller">*Last</td>
-        <td style="font-size:smaller">&nbsp;&nbsp;Designations/Honors/Degrees</td>
+        <td style="font-size:smaller"><label for="user_first">*First</label></td>
+        <td style="font-size:smaller">&nbsp;<label for="user_middle">Middle</label></td>
+        <td style="font-size:smaller"><label for="user_last">*Last</label></td>
+        <td style="font-size:smaller">&nbsp;&nbsp;<label for="user_designations">Designations/Honors/Degrees</label></td>
     </tr>
     <tr>
-    	<td>*Name:&nbsp;</td>
+	<td><label for="user_sal">*Name:</label>&nbsp;</td>
         <td>
         	<select name="user_sal" id="user_sal" tabindex="0" onchange="Changed()">
         <?php
@@ -2024,15 +2024,15 @@ li {
         </td>
     	<td>
         	<input type="text" name="user_first" id="user_first" value="<?php echo $user_first;?>"
-            onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" />
+            onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" autocomplete="given-name" />
         </td>
         <td>
         	<input type="text" name="user_middle" id="user_middle" value="<?php echo $user_middle;?>"
-            onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" />
+            onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" autocomplete="additional-name" />
         </td>
         <td>
         	<input type="text" name="user_last" id="user_last" value="<?php echo $user_last;?>"
-            onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" />&nbsp;
+            onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" autocomplete="family-name" />&nbsp;
 
             <select name="user_gen" id="user_gen" onchange="Changed()" >
         <?php
@@ -2043,18 +2043,18 @@ li {
         </td>
         <td>&nbsp;
         	<input type="text" name="user_designations" id="user_designations" size="24"
-            	autocomplete="none" value="<?php echo $user_designations;?>"
+		autocomplete="honorific-suffix" value="<?php echo $user_designations;?>"
             	 onchange="ChangedDesignations()" />
              <input type="hidden" name="old_designations" id="old_designations"
-             	autocomplete="none" value="<?php echo $user_designations;?>" />
+		autocomplete="off" value="<?php echo $user_designations;?>" />
         </td>
     </tr>
     <tr>
         <td colspan="6" style="height: 30px; vertical-align: bottom">&nbsp;
-            How do you prefer to be addressed?&nbsp;&nbsp;<span style="font-size: smaller">("Joe", "Ms. Jones", "Dr. Smith", "Betty Ann", etc.)</span>
+            <label for="user_nickname">How do you prefer to be addressed?</label>&nbsp;&nbsp;<span style="font-size: smaller">("Joe", "Ms. Jones", "Dr. Smith", "Betty Ann", etc.)</span>
             &nbsp;
         	<input type="text" name="user_nickname" id="user_nickname" value="<?php echo $user_nickname;?>"
-            size="19" onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" />
+            size="19" onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" autocomplete="nickname" />
         </td>
     </tr>
 </table>
@@ -2069,22 +2069,22 @@ li {
     <tr>
     	<td>
 			<?php if($user_relationship <> "Homeowner" && $user_relationship <> "Prospective Buyer" && $user_relationship <> "(Select)") echo "*";
-			else echo "&nbsp;&nbsp;"?>Company:
+			else echo "&nbsp;&nbsp;"?><label for="user_company">Company:</label>
         </td>
         <td colspan="2">
         	<input type="text" name="user_company" id="user_company" size="42"
-            	autocomplete="none" value="<?php echo $user_company;?>" onchange="ChangedText(this)"
+		autocomplete="organization" value="<?php echo $user_company;?>" onchange="ChangedText(this)"
             	onfocus="this.defaultValue=this.value"  />
-			&nbsp;&nbsp;Title:&nbsp;
+			&nbsp;&nbsp;<label for="user_title">Title:</label>&nbsp;
         	<input type="text" name="user_title" id="user_title" onchange="Changed()" size="25"
-            	autocomplete="none" value="<?php echo $user_title;?>" />
+		autocomplete="organization-title" value="<?php echo $user_title;?>" />
         </td>
     </tr>
     <tr>
-    	<td>&nbsp;&nbsp;Dept/Floor/PRB:&nbsp;&nbsp;</td>
+	<td>&nbsp;&nbsp;<label for="user_extra">Dept/Floor/PRB:</label>&nbsp;&nbsp;</td>
         <td colspan="3">
         	<input type="text" name="user_extra" id="user_extra" size="42"
-        		autocomplete="none" value="<?php echo $user_extra;?>"
+			autocomplete="address-line2" value="<?php echo $user_extra;?>"
             onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" />&nbsp;&nbsp;
         	<span style="font-size:80%; color:rgb(#a00000); vertical-align:bottom">
             	Please place any apartment, unit or suite
@@ -2092,9 +2092,9 @@ li {
         </td>
 	</tr>
     <tr>
-    	<td>*Street Address:</td>
+	<td><label for="user_address">*Street Address:</label></td>
         <td colspan="3">
-         	<input type="text" name="user_address" id="user_address" size="42" autocomplete="none"
+		<input type="text" name="user_address" id="user_address" size="42" autocomplete="address-line1"
             	value="<?php echo $user_address;?>" onchange="ChangedText(this)"
             	onfocus="this.defaultValue=this.value" />&nbsp;&nbsp;
         	<span style="font-size:80%; color:rgb(#a00000); vertical-align:top">
@@ -2103,23 +2103,23 @@ li {
         </td>
     </tr>
     <tr>
-    	<td>*City:</td>
+	<td><label for="user_city">*City:</label></td>
         <td colspan="3">
-        	<input type="text" name="user_city" id="user_city" size="27" autocomplete="none"
+		<input type="text" name="user_city" id="user_city" size="27" autocomplete="address-level2"
         		value="<?php echo $user_city;?>"
             	onfocus="this.defaultValue=this.value" onchange="ChangedText(this)" />&nbsp;&nbsp;
 			<?php
             if ($user_country == 124) {
-				echo "*Province&nbsp;";
+				echo '<label for="user_state">*Province</label>&nbsp;';
 				$cntry = "Canada";
 			} elseif ($user_country == 840) {
-				echo "*State";
+				echo '<label for="user_state">*State</label>';
 				$cntry = "USA";
 			} elseif ($user_country == 36) {
-				echo "*State";
+				echo '<label for="user_state">*State</label>';
 				$cntry = "Australia";
 			} else {
-				echo "Province&nbsp;";
+				echo '<label for="user_state">Province</label>&nbsp;';
 				$cntry = "--";
 			}
 			if ($cntry == "--") { ?>
@@ -2132,18 +2132,18 @@ li {
                     StatesList2 ($user_state, $cntry, false); ?>
                 </select>&nbsp;&nbsp;<?php
 			}
-			if ($user_country == 840) echo "*Zip Code";
-			elseif ($user_country == 124) echo "*Postal Code";
-			else echo "Postal Code";
+			if ($user_country == 840) echo '<label for="user_zip">*Zip Code</label>';
+			elseif ($user_country == 124) echo '<label for="user_zip">*Postal Code</label>';
+			else echo '<label for="user_zip">Postal Code</label>';
 			?>
 			<input type="text" name="user_zip" id="user_zip" size="10"
-            	value="<?php echo $user_zip;?>" onchange="ChangedZip()" />
+		value="<?php echo $user_zip;?>" onchange="ChangedZip()" autocomplete="postal-code" />
         </td>
     </tr>
     <tr>
-	    <td style="height:30px">*Country</td>
+	    <td style="height:30px"><label for="user_country">*Country</label></td>
         <td colspan="3" style="height: 30px">
-        	<select name="user_country" id="user_country" onchange="ChangedCountry()" >
+		<select name="user_country" id="user_country" onchange="ChangedCountry()" autocomplete="country">
     	<?php
 				$sql = "SELECT * FROM lu_countries "
 					.	'WHERE NOT lu_us_terr = "Y" '
@@ -2155,19 +2155,19 @@ li {
     </tr>
     <tr><td colspan="4" style="height:5px"></td></tr>
     <tr style="vertical-align:bottom">
-    	<td style="height:25px">*Best Phone:</td>
+	<td style="height:25px"><label for="user_phone_pri">*Best Phone:</label></td>
         <td>
-        	<input type="text" name="user_phone_pri" id="user_phone_pri" size="24" value="<?php echo $user_phone_pri;?>" onchange="ChangedPhone(this)" />
+		<input type="text" name="user_phone_pri" id="user_phone_pri" size="24" value="<?php echo $user_phone_pri;?>" onchange="ChangedPhone(this)" autocomplete="tel" />
         </td>
-        <td colspan="2">Alt. Phone:&nbsp;
-        	<input type="text" name="user_phone_alt" id="user_phone_alt" size="24" value="<?php echo $user_phone_alt;?>" onchange="ChangedPhone(this)" />
+        <td colspan="2"><label for="user_phone_alt">Alt. Phone:</label>&nbsp;
+		<input type="text" name="user_phone_alt" id="user_phone_alt" size="24" value="<?php echo $user_phone_alt;?>" onchange="ChangedPhone(this)" autocomplete="tel" />
         </td>
     </tr>
     <tr>
-    	<td style="height:25px">*Email:</td>
+	<td style="height:25px"><label for="user_email">*Email:</label></td>
     	<td>
         	<input type="text" name="user_email" id="user_email" size="40"
-            	value="<?php echo $user_email;?>" onchange="ChangedEmail(1)" />
+		value="<?php echo $user_email;?>" onchange="ChangedEmail(1)" autocomplete="email" />
         </td>
         <td><?php
 			if ($user_email > '' && $newUser != "Y" && $user_id != $snUser) { ?>
@@ -2186,23 +2186,23 @@ li {
     </tr>
 
     <tr id="emailConfRow">
-    	<td style="height:25px">*Re-type Email:&nbsp;</td>
+	<td style="height:25px"><label for="email2">*Re-type Email:</label>&nbsp;</td>
         <td colspan="3">
-        	<input type="text" name="email2" id="email2" size="40" autocomplete="none"
+		<input type="text" name="email2" id="email2" size="40" autocomplete="email"
         		onchange="ConfirmedEmail(1)" />
 		</td>
     </tr>
 
 	<tr id="emailInspRow" <?php if ($user_type != "Inspector")
 		echo ' style="display:none"';?>>
-    	<td style="height:25px">&nbsp;&nbsp;Mobile Email:&nbsp;</td>
+	<td style="height:25px">&nbsp;&nbsp;<label for="user_email_alt">Mobile Email:</label>&nbsp;</td>
         <td colspan="1">
         	<input type="text" name="user_email_alt" id="user_email_alt" size="40"
-            	autocomplete="none" onchange="ChangedEmail('2')" />
+		autocomplete="email" onchange="ChangedEmail('2')" />
         </td>
         <td id="emailInspConfCol" colspan="2" style="height: 25px">
-        	Confirm:&nbsp;
-        	<input type="text" name="email4" id="email4" size="40" autocomplete="none"
+		<label for="email4">Confirm:</label>&nbsp;
+		<input type="text" name="email4" id="email4" size="40" autocomplete="email"
         		onchange="ConfirmedEmail(1)" />
         </td>
     </tr>
@@ -2221,7 +2221,7 @@ li {
     <tr id="userRow">
     	<td><?php if ($admin) echo "*"; else echo "&nbsp;&nbsp;";?>User Name:</td>
     	<td>
-    	  <input type="text" name="user_name" id="user_name" size="12" autocomplete="none"
+	  <input type="text" name="user_name" id="user_name" size="12" autocomplete="username"
           	value="<?php echo $user_name;?>" onchange="ChangedUserName()"/>
         </td>
 
@@ -2325,7 +2325,7 @@ li {
         <td style="height:25px">&nbsp;&nbsp;Relationship:&nbsp;</td>
         <td colspan="2">
 	       	<input type="hidden" name="user_relationship" id="user_relationship"
-	            autocomplete="none" value="<?php echo $user_relationship;?>" />
+	            autocomplete="off" value="<?php echo $user_relationship;?>" />
 	        <?php echo $user_relationship;
 	        	if ($_SESSION['sn_user_type'] == "Public User") {
 	        		echo '<span class="adiblue" style="padding-left:25px; font-size:80%">'

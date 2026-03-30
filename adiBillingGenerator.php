@@ -929,8 +929,7 @@ $_SESSION['rpt_err'] 	= $err;
 $_SESSION['rpt_action'] = $action;
 
 session_write_close();
-
-/*
+?>
 
 <!DOCTYPE HTML>
 <html lang="en">
@@ -950,8 +949,7 @@ session_write_close();
 
 <title>Billing Generator</title>
 
-FIX NEXT LINE IF COMMENTS ARE REMOVED - ADD BACK END OF PHP
-<link rel="stylesheet" href="adi.css?random=<?php echo rand();" type="text/css">
+<link rel="stylesheet" href="adi.css?random=<?php echo rand(); ?>" type="text/css">
 
 </head>
 <body>
@@ -963,5 +961,4 @@ FIX NEXT LINE IF COMMENTS ARE REMOVED - ADD BACK END OF PHP
 <script type="text/javascript">
 	window.close();
 </script>
-</html> */
-?>
+</html>
